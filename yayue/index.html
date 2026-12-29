@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143f38">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>雅乐大师 · MIDI 制谱台</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#173c35;--dark:#103a32;--green:#11604e;--paper:#fffdf5;--gold:#ffd475;--line:#d6d6bd;--muted:#50685c;--rust:#a3351e;font:16px/1.6 'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:#f4f0e1}
+body{margin:0;min-height:100vh;background-image:radial-gradient(#81785825 .8px,transparent .9px);background-size:6px 6px}main,header,footer{width:min(1072px,92%);margin:auto}header,footer,.row,.tools,.meta,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:25px 0 19px}.brand{font:bold 22px 'Songti SC',SimSun,serif;letter-spacing:3px}.brand svg{width:34px}.privacy,small,.sub,footer{font-size:13px;color:var(--muted)}.privacy:before{content:'';display:inline-block;background:#228766;width:8px;height:8px;margin-right:7px;border-radius:50%}
+.hero{isolation:isolate;position:relative;overflow:hidden;color:#fff7dd;background:var(--dark);padding:36px 40px 38px;border:2px solid var(--ink);box-shadow:0 5px #12372d;border-radius:17px}.hero:after{content:'';position:absolute;inset:7px;border:1px solid #ffd4754d;border-radius:10px;pointer-events:none}.hero.drag{outline:5px solid #c98536}.eyebrow,.count,b.num,.tag,.stamp{font:600 12px/1.5 'SFMono-Regular',Consolas,monospace;letter-spacing:1.5px}.eyebrow{color:var(--gold)}h1,h2,p{margin:0}h1{font:700 clamp(34px,4.8vw,55px)/1.25 'Songti SC',STSong,SimSun,serif;letter-spacing:.04em;margin:7px 0} .hero p{color:#d5e6d4;font-size:15px;margin-bottom:23px}.art{position:absolute;right:2%;bottom:0;width:45%;max-height:100%;z-index:-1}.select{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.select small{color:#d6e4d3;overflow-wrap:anywhere;max-width:340px}
+button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;min-height:44px;padding:8px 15px;font-weight:600;background:#fffdf5;transition:background .15s,transform .15s}button:not(:disabled):hover{background:#e7efda}button:not(:disabled):active{transform:translateY(2px)}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d78a32;outline-offset:2px}#choose{color:#382614;border:1px solid #ffdf95;background:var(--gold);box-shadow:0 3px #ad6c28;padding:10px 22px}#choose:hover{background:#ffe6ab}#choose svg{vertical-align:-4px;margin-right:8px}.work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:27px}.card{border-radius:14px;border:1px solid #c7c8ae;background:var(--paper);padding:24px;box-shadow:0 3px #bfbda755;min-width:0}aside{position:sticky;top:16px}h2{font-size:19px;letter-spacing:1px}.num{display:inline-block;padding:3px 7px;border-radius:5px;background:#e4ebd9;margin-right:10px;color:var(--green)}.field{display:block;margin:18px 0;font-weight:600;font-size:14px}input[type=text],textarea,select{width:100%;padding:10px;border-radius:7px;border:1px solid #bcc5af;background:white;font-size:16px;min-height:44px}input[type=text]{margin-top:6px}input:disabled{background:#f5f4ec}.tools{border-top:1px solid var(--line);padding:12px 0 8px;gap:6px;flex-wrap:wrap}.tools button{font-size:13px;padding:6px 10px}.tools strong{margin-right:auto}.empty{text-align:center;margin:10px 0 4px;padding:34px 8px;border:1px dashed #c5cbb5;border-radius:10px;background:#f6f5eb;color:var(--muted);font-size:14px}.empty svg{display:block;margin:auto auto 10px}.part{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.part label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;min-width:0}.part input{accent-color:var(--green);width:21px;height:21px;flex-shrink:0}.part strong,.part small{display:block;overflow-wrap:anywhere}.part select{font-size:14px;padding:8px 4px}.part.off strong{color:var(--muted);text-decoration:line-through}.part.bad small,.error{color:var(--rust)}.part span{min-width:0}.sub{margin-top:12px;overflow-wrap:anywhere}.stamp{background:#faedc9;padding:2px 7px;border-radius:4px;color:#84561b}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:20px 0 12px;background:#f3f3e6;padding:16px;border-radius:9px}.stats b{display:block;font:600 23px/1.3 Consolas,monospace;font-variant-numeric:tabular-nums}.stats small{display:block}.bar{height:5px;background:#e5e5d4;border-radius:10px;overflow:hidden}.bar div{height:100%;background:#268369}#status,#message{font-size:14px;margin:12px 0;min-height:22px;overflow-wrap:anywhere}#message:empty{display:none}#copy{background:var(--green);color:white;border:0;width:100%;padding:13px}#copy:disabled{background:#5c6d60}#copy:hover:not(:disabled){background:var(--dark)}.secondary{display:flex;gap:8px;margin-top:10px}.secondary button{flex:1;font-size:14px;padding:6px}textarea{height:125px;resize:vertical;margin-top:12px;font:14px/1.55 monospace;overflow-wrap:anywhere;word-break:break-all}ol{padding-left:22px;font-size:14px;margin-bottom:0}li{padding:3px 0}li::marker{color:var(--green);font-weight:700}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}summary{font-weight:bold;cursor:pointer}footer{padding:22px 0 40px;flex-wrap:wrap}.footnote{margin-top:16px;line-height:1.75}.hide{display:none!important}
+@media(max-width:780px){.work{grid-template-columns:1fr;gap:16px}aside{position:static}.hero{padding:27px 24px}.art{opacity:.55;width:49%;right:-7%}.hero p{max-width:60%}.select small{max-width:57%}.card{padding:19px}header{padding:18px 0}.brand{font-size:19px;gap:7px}.privacy{font-size:12px}.work{margin-top:20px}}
+@media(max-width:510px){.hero{padding:24px 20px}.art{width:55%;bottom:15%;right:-14%;opacity:.48}.hero p{max-width:76%;font-size:14px}.select small{max-width:100%;font-size:12px}.select{gap:10px}.brand{letter-spacing:1px}.brand svg{width:28px}.part{grid-template-columns:minmax(0,1fr) 90px;gap:6px}.part label{gap:5px}.part input{margin:0}.card{padding:16px}textarea,.part select{font-size:16px}.tools strong{width:100%}.tools button{flex:1}.eyebrow{font-size:10px}.stats b{font-size:20px}.privacy{max-width:46%;text-align:right}h1{font-size:30px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect fill="#145344" width="32" height="32" rx="7"/><path fill="#ffdc84" d="M10 9h13v12h-3v-8h-7v10H6v-5h4zm6 9h7v5h-7z"/></svg>雅乐大师</div><span class="privacy">本机转换 · 文件不上传</span></header>
+<main><section class="hero" id="zone">
+<svg class="art" viewBox="0 0 440 262" aria-hidden="true" shape-rendering="crispEdges">
+<defs><pattern id="groove" width="8" height="8" patternUnits="userSpaceOnUse"><path stroke="#16483e" d="M0 0h8"/></pattern><pattern id="keys" width="42" height="32" patternUnits="userSpaceOnUse"><path fill="#fff0bf" d="M0 0h12v32H0zm14 0h12v32H14zm14 0h12v32H28z"/><path fill="#132e2b" d="M8 0h8v18H8zm14 0h8v18h-8z"/></pattern></defs>
+<circle cx="260" cy="148" r="126" fill="#205548"/><circle cx="260" cy="148" r="118" fill="url(#groove)" stroke="#558168"/>
+<path stroke="#568575" fill="none" d="M16 166h404M16 178h404M16 190h404M16 202h404M16 214h404"/>
+<g transform="translate(142 32)"><path fill="#092c29" d="M8 136h218v51h-18v40h-17v-40H46v40H29v-40H8z"/><path fill="#a45126" d="M18 103h192v31H18zM24 181h15v41H24zm162 0h15v41h-15z"/><path fill="#df8739" d="M12 100h198v20H12zM0 120h222v50H0z"/><path fill="#ffcf72" d="M0 120h222v5H0zM12 100h198v6H12zM0 163h222v7H0z"/><path fill="#462c22" d="M12 128h198v32H12z"/><path fill="url(#keys)" d="M14 128h196v32H14z"/><path fill="#ffd779" d="M36 11h10v92H36zm126 53h6v39h-6z"/><path fill="#cf7936" d="M24 0h26v6h20v6h20v6h20v6h20v6h20v6h20v6h20v6h20v6h-16v5H24z"/><path fill="#722f22" d="M24 59h186v8H24z"/><path fill="#f2cf85" d="M80 79h66v28H80z"/><path stroke="#91602c" stroke-width="3" d="M88 86h18m-18 7h18m12-7h19m-19 7h19"/></g>
+<path fill="#fbd782" d="M89 65h24v31h-14v-9h8V73H95v31H81V94h8zm258-34h5v8h8v5h-8v8h-5v-8h-8v-5h8zM62 136h5v5h-5zm331-33h6v21h-13v-9h7z"/></svg>
+<div class="eyebrow">YAYUE &nbsp; / &nbsp; SCORE STUDIO &nbsp; 04</div><h1>MIDI 制谱台</h1><p>把自己的 MIDI 乐曲带进游戏，交给乐团演奏。</p>
+<div class="select"><button id="choose"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 16V4h6l2 3h8v9H2zM2 10h16"/></svg>选择 MIDI 文件</button><small id="filename">.mid 或 .midi · 也可拖到这里</small></div>
+<input hidden type="file" id="file" accept=".mid,.midi,audio/midi,audio/x-midi"></section>
+<div class="work"><section class="card"><div class="row"><h2><b class="num">01</b>整理声部</h2><span class="count" id="source">—</span></div>
+<label class="field">曲名<input id="title" type="text" disabled autocomplete="off" placeholder="选择文件后可修改曲名"></label>
+<div class="tools"><strong>保留的音轨</strong><button disabled id="all">全选</button><button disabled id="none">清空</button><button disabled id="group">同类合并</button><button disabled id="reset">还原</button></div>
+<div id="empty" class="empty"><svg width="86" height="41" viewBox="0 0 86 41" aria-hidden="true"><path stroke="#baba99" d="M0 4h86M0 12h86M0 20h86M0 28h86M0 36h86"/><path fill="#3b7661" d="M8 22h18v5H8zm20-12h12v5H28zm15 8h25v5H43zm25-8h10v5H68z"/></svg>选择文件后，这里会列出各条音轨。</div>
+<div id="parts"></div><p class="sub" id="help">相同声部编号会合并。鼓轨与旋律分开，最多保留 16 个声部。</p><p id="notice" class="sub"></p>
+<details><summary>格式与限制</summary><p class="footnote">支持标准 MIDI 0 / 1 型、每拍计时（PPQ）。可导入 MIDI 21–108，最多 48,000 音、1 小时；每个 50 毫秒时间格最多 96 次起音。乐谱上限 2,400,000 字节。超限时请取消部分音轨，网页不会自动删音或移调。</p><p class="footnote">旧版 JSON 乐谱不必重转，直接复制原文到游戏导入。仅使用你有权使用的文件。</p></details></section>
+<aside class="card"><div class="row"><h2><b class="num">02</b>带进游戏</h2><span class="stamp">V4</span></div><div class="stats"><div><small>输出声部</small><b id="tracks">—</b></div><div><small>音符总数</small><b id="notes">—</b></div><div><small>演奏时长</small><b id="length">—</b></div><div><small>乐谱大小</small><b id="size">—</b></div></div><div class="bar"><div id="meter" style="width:0"></div></div>
+<div role="status" id="status">请先选择 MIDI 文件。</div><button disabled id="copy">复制乐谱</button><div class="secondary"><button disabled id="manual">手动全选</button><button disabled id="save">保存 JSON</button></div><p id="message" role="status"></p><div hidden id="backup"><textarea id="text" readonly aria-label="完整乐谱文本" spellcheck="false" wrap="soft"></textarea><small>长按文本 → 全选 → 复制。电脑可按 Ctrl / ⌘ + A，再按 Ctrl / ⌘ + C。</small></div>
+<ol><li>在玩游戏的设备上复制乐谱。</li><li>回到游戏，打开指挥谱台的「曲库」。</li><li>点「管理」→「从剪贴板导入」。如系统询问，请允许粘贴。</li><li>选中乐曲，在「声部」中分配乐器。</li></ol></aside></div></main>
+<footer><span>雅乐大师 · 本地制谱工具</span><span>不上传文件，不读取剪贴板</span></footer>
+<noscript>请启用 JavaScript 后使用本地转换。</noscript>
+<script>
+'use strict';
+const LABEL={piano:'钢琴',harp:'竖琴',cello:'弦乐',drums:'鼓组'};
+const LIMIT=2400000;
+function requireOK(ok,message){if(!ok)throw new Error(message)}
+function clean(s){return s.replace(/[\x00-\x1f\x7f§]/g,' ').trim().slice(0,48).replace(/[\ud800-\udbff]$/,'').trim()}
+function ascii(value){return JSON.stringify(value).replace(/[^\x20-\x7e]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))}
+function toneOf(ch,program){
+  if(ch===9)return 'drums';
+  if(program===46||program>=24&&program<=31)return 'harp';
+  if(program>=32&&program<=51)return 'cello';
+  return 'piano';
+}
+function parseMidi(buffer){
+  const data=new Uint8Array(buffer),events=[],names=[],warnings=new Set();
+  let pos=0,end=data.length,eventCount=0,lastTick=0;
+  function byte(){requireOK(pos<end,'文件不完整，无法读取 MIDI 事件。');return data[pos++]}
+  function num(n){let x=0;while(n--)x=x*256+byte();return x}
+  function vlq(){let x=0;for(let j=0;j<4;j++){const b=byte();x=x*128+(b&127);if(b<128)return x}throw Error('无效的 MIDI 变长数值。')}
+  function chunk(id){
+    requireOK(String.fromCharCode(byte(),byte(),byte(),byte())===id,'不是标准 MIDI 文件，或区块损坏。');
+    const size=num(4);requireOK(size<=end-pos,'MIDI 区块长度异常。');return pos+size;
+  }
+  const head=chunk('MThd'),format=num(2),total=num(2),ppq=num(2);
+  requireOK(head>=pos&&format<2&&total>0&&(format!==0||total===1),'请导出标准 0 型或 1 型 MIDI。');
+  requireOK(ppq>0&&ppq<32768,'请改用每拍计时（PPQ）导出，暂不支持 SMPTE。');
+  requireOK(total<=512,'输入轨数超过 512，请先精简工程。');pos=head;
+  for(let tr=0;tr<total;tr++){
+    end=chunk('MTrk');let tick=0,running=0;
+    while(pos<end){
+      requireOK(++eventCount<=600000,'MIDI 事件超过 60 万，请分段导出。');
+      tick+=vlq();lastTick=Math.max(lastTick,tick);
+      let st=byte();
+      if(st<128){requireOK(running,'缺少 MIDI 运行状态。');pos--;st=running}
+      running=st<240?st:0;
+      if(st===255||st===240||st===247){
+        const meta=st===255?byte():-1,len=vlq(),next=pos+len;
+        requireOK(next<=end,'MIDI 元事件不完整。');
+        if(meta===81){requireOK(len===3,'速度标记不完整。');const tempo=num(3);requireOK(tempo,'速度不能为零。');events.push({tick,tempo})}
+        if(meta===3&&!names[tr]&&len){const text=data.subarray(pos,Math.min(next,pos+512));let s=new TextDecoder().decode(text);
+          if(s.includes('�')){try{s=new TextDecoder('gb18030').decode(text)}catch(ignore){s=''}}names[tr]=clean(s)}
+        pos=next;if(meta===47){pos=end;break}continue;
+      }
+      requireOK(st<240,'不支持的 MIDI 系统事件。');
+      const op=st>>4,ch=st&15,x=byte(),y=(op===12||op===13)?0:byte();
+      requireOK(x<128&&y<128,'MIDI 数据字节异常。');
+      if(op===8||op===9||op===12||op===11&&[64,120,121,123].includes(x))events.push({tick,tr,ch,op,x,y});
+      else if(op===14||op===10||op===13||op===11)warnings.add('弯音、触后和其他控制器不写入 v4。');
+    }
+    end=data.length;
+  }
+  // One absolute tempo map for all tracks. Round only at event boundaries.
+  events.sort((a,b)=>a.tick-b.tick);
+  const channels=Array.from({length:16},()=>({program:0,down:null,pedal:[],held:new Map()}));
+  const rows=new Map();let tick=0,units=0,tempo=500000,tempos=0,unmatched=0,short=0;
+  function time(t){return Math.round((units+(t-tick)*tempo)/(ppq*1000))}
+  function up(c,ms){
+    if(c.down===null)return;
+    if(ms>c.down)c.pedal.push([c.down,ms]);
+    c.down=null;
+  }
+  function finish(q,ms){const n=q.notes[q.head++];if(ms<=n[1]){ms=n[1]+1;short++}n[2]=ms}
+  for(const e of events){
+    if(e.tempo){units+=(e.tick-tick)*tempo;tick=e.tick;tempo=e.tempo;tempos++;continue}
+    const {tr,ch,op,x,y}=e,c=channels[ch],ms=time(e.tick);
+    if(op===12){c.program=x;continue}
+    if(op===11){
+      if(x===64&&y>=64){if(c.down===null)c.down=ms}
+      else if(x===64||x===121)up(c,ms);
+      else {for(const q of c.held.values())while(q.head<q.notes.length)finish(q,ms);c.held.clear()}
+      continue;
+    }
+    // Pair equal pitches in attack order without overwriting overlapping notes.
+    const key=tr*128+x;
+    if(op===9&&y){
+      const program=ch===9?0:c.program,id=[tr,ch,program].join(':'),tone=toneOf(ch,program);
+      if(!rows.has(id)){
+        requireOK(rows.size<512,'音轨与乐器组合超过 512，请拆分 MIDI。');
+        rows.set(id,{tr,ch,program,tone,notes:[],pedal:c.pedal,enabled:true,group:rows.size+1,min:127,max:0});
+      }
+      const r=rows.get(id),n=[x,ms,null,y];r.notes.push(n);r.min=Math.min(r.min,x);r.max=Math.max(r.max,x);
+      if(!c.held.has(key))c.held.set(key,{notes:[],head:0});c.held.get(key).notes.push(n);
+    }else{
+      const q=c.held.get(key);if(!q){unmatched++;continue}
+      finish(q,ms);if(q.head===q.notes.length)c.held.delete(key);
+    }
+  }
+  for(const c of channels){if(c.down!==null){up(c,time(lastTick));warnings.add('未抬起的踏板按文件末尾结束。')}}
+  if(unmatched)warnings.add(unmatched+' 个没有对应起音的松键已忽略。');
+  if(short)warnings.add(short+' 个不足 1 毫秒的音已设为 1 毫秒。');
+  const parts=Array.from(rows.values()).sort((a,b)=>a.tr-b.tr||a.ch-b.ch||a.program-b.program);
+  requireOK(parts.length,'没有找到可用的起音事件。');
+  parts.forEach((r,i)=>{
+    r.group=i+1;r.name=names[r.tr]||LABEL[r.tone]+' '+(i+1);
+    if(r.min<21||r.max>108)r.error='音高超出 21–108';
+    else if(r.notes.some(n=>n[2]===null))r.error='缺少松键事件';
+    else if(r.notes.some(n=>n[2]>3600000))r.error='时长超过 1 小时';
+  });
+  return {parts,tempos,warnings:Array.from(warnings)};
+}
+function interval(pedal,off){
+  let lo=0,hi=pedal.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(pedal[mid][0]<=off)lo=mid+1;else hi=mid}
+  return lo&&pedal[lo-1][1]>off?pedal[lo-1]:null;
+}
+function convert(parts,title){
+  const n=title.trim(),groups=new Map(),attacks=new Map(),tracks=[];
+  requireOK(n&&n.length<=48&&!/[\x00-\x1f§]/.test(n),'请填写 1–48 字的曲名，不含 § 或控制符。');
+  try{encodeURIComponent(n)}catch(err){throw Error('曲名有不完整的字符，请重新输入。')}
+  let count=0,duration=0,folded=false,mixed=false;
+  for(const r of parts){
+    if(!r.enabled)continue;
+    requireOK(!r.error,'第 '+(r.tr+1)+' 轨 · '+r.name+'：'+r.error+'，请取消该轨或修正源文件。');
+    requireOK(r.group<=16,'请把未分组的音轨分到 1–16 号声部，或点「同类合并」。');
+    count+=r.notes.length;requireOK(count<=48000,'音符超过 48,000，请取消部分音轨或分段导出。');
+    if(!groups.has(r.group))groups.set(r.group,[]);groups.get(r.group).push(r);
+  }
+  requireOK(count,'请至少保留一条音轨。');
+  for(const id of Array.from(groups.keys()).sort((a,b)=>a-b)){
+    const group=groups.get(id),first=group[0],tone=first.tone,notes=[],used=new Set();
+    requireOK(group.every(r=>(r.tone==='drums')===(tone==='drums')),'第 '+id+' 声部混有鼓轨和旋律，请分配不同编号。');
+    if(group.some(r=>r.tone!==tone))mixed=true;
+    // A v4 pedal is track-wide. Bake each channel's own sustain when merging
+    // different channels; never sustain the other channel's notes by accident.
+    let bake=group.some(r=>r.pedal!==first.pedal);
+    for(const r of group)for(const note of r.notes){
+      const [pitch,on,off,v]=note,bin=Math.floor(on/50),k=(attacks.get(bin)||0)+1;
+      requireOK(k<=96,'第 '+(bin*0.05).toFixed(2)+' 秒附近起音过密，每 50 毫秒最多 96 次。');attacks.set(bin,k);
+      const span=interval(r.pedal,off),release=span?span[1]:off;
+      requireOK(release<=3600000,'踏板延音超过 1 小时，请缩短乐曲。');duration=Math.max(duration,release);
+      if(span)used.add(span);notes.push([pitch,on,bake?release:off,v]);
+    }
+    notes.sort((a,b)=>a[1]-b[1]);
+    let pedal=[];
+    if(!bake){
+      const all=first.pedal;
+      pedal=(all.length<=notes.length+1?all:Array.from(used)).slice().sort((a,b)=>a[0]-b[0]);
+      if(pedal.some((p,i)=>p[1]>3600000||i&&p[0]<=pedal[i-1][1])){
+        bake=true;for(const n of notes){const pair=interval(all,n[2]);if(pair)n[2]=pair[1]}pedal=[];
+      }
+    }
+    if(bake&&used.size)folded=true;
+    const name=group.length===1?first.name:LABEL[tone]+' · 合并 '+id;
+    tracks.push({name,tone,volume:100,mute:false,notes,pedal});
+  }
+  const raw=ascii({v:4,n,unit:'ms',tracks});
+  return {raw,duration,folded,mixed};
+}
+const el=id=>document.getElementById(id),text=(id,s)=>{el(id).textContent=s};
+let src=null,output='',version=0,edit=0;
+function setStatus(s,error=false){text('status',s);el('status').classList.toggle('error',error)}
+function enable(yes){for(const k of ['copy','manual','save'])el(k).disabled=!yes}
+function clearOutput(){edit++;output='';enable(false);el('backup').hidden=true;el('text').value='';text('message','');el('meter').style.width='0';for(const k of ['size','length','tracks','notes'])text(k,'—')}
+function refresh(){
+  clearOutput();if(!src)return;
+  const active=src.parts.filter(r=>r.enabled);
+  text('tracks',new Set(active.map(r=>r.group)).size+' / 16');
+  text('notes',active.reduce((n,r)=>n+r.notes.length,0).toLocaleString());
+  text('source',active.length+' / '+src.parts.length+' 轨');
+  text('notice',src.warnings.join(' '));
+  try{
+    const result=convert(active,el('title').value),len=result.raw.length,d=result.duration;
+    text('length',Math.floor(d/60000)+':'+String(Math.floor(d/1000)%60).padStart(2,'0')+'.'+String(d%1000).padStart(3,'0'));
+    text('size',len<1000?len+' B':(len/1000).toFixed(1)+' KB');
+    el('meter').style.width=Math.min(100,len*100/LIMIT)+'%';
+    requireOK(len<=LIMIT,'超过 2,400,000 字节，请减少音轨或分段导出。');
+    const msg=['已生成乐谱，保留原音高和力度。'];
+    if(result.folded)msg.push('独立踏板延音已计入各音符时长。');
+    if(result.mixed)msg.push('不同乐器合并时，按组内首轨推荐乐器。');
+    output=result.raw;enable(true);setStatus(msg.join(' '));
+  }catch(e){setStatus(e.message,true)}
+}
+function render(){
+  const list=el('parts');list.textContent='';el('empty').hidden=!!src;
+  for(const k of ['title','all','none','group','reset'])el(k).disabled=!src;
+  if(!src)return;
+  const node=type=>document.createElement(type);
+  for(const r of src.parts){
+    const row=node('div'),label=node('label'),box=node('input'),meta=node('span'),name=node('strong'),detail=node('small'),select=node('select');
+    row.className='part'+(r.enabled?'':' off')+(r.error?' bad':'');
+    box.type='checkbox';box.checked=r.enabled;name.textContent=r.name;
+    detail.textContent='轨 '+(r.tr+1)+' · 通道 '+(r.ch+1)+' · '+LABEL[r.tone]+' · '+r.notes.length+' 音 · '+r.min+'–'+r.max+(r.error?' · '+r.error:'');
+    meta.append(name,detail);label.append(box,meta);
+    select.setAttribute('aria-label',r.name+' 的声部');select.disabled=!r.enabled;
+    if(r.group>16)select.add(new Option('待分组',r.group));
+    for(let i=1;i<=16;i++)select.add(new Option('声部 '+i,i));select.value=String(r.group);
+    box.onchange=()=>{r.enabled=box.checked;row.classList.toggle('off',!r.enabled);select.disabled=!r.enabled;refresh()};
+    select.onchange=()=>{r.group=Number(select.value);refresh()};
+    row.append(label,select);list.append(row);
+  }
+  refresh();
+}
+for(const id of ['all','none','group','reset'])el(id).onclick=()=>{
+  const ids=new Map();src.parts.forEach((r,i)=>{
+    if(id==='group'){if(!ids.has(r.tone))ids.set(r.tone,ids.size+1);r.group=ids.get(r.tone)}
+    else {r.enabled=id!=='none';if(id==='reset')r.group=i+1}
+  });render();
+};
+el('title').oninput=refresh;
+async function loadFile(file){
+  if(!file)return;
+  const ticket=++version;src=null;clearOutput();render();el('title').value='';text('notice','');text('source','—');text('help','相同编号会合并，最多保留 16 个声部。');
+  text('filename',file.name);setStatus('正在本机解析…');
+  try{
+    requireOK(/\.midi?$/i.test(file.name),'请选择 .mid 或 .midi 文件。');
+    requireOK(file.size<=16*1024*1024,'源文件超过 16 MiB，请分段导出后再选择。');
+    const bytes=await new Promise((ok,bad)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=()=>bad(Error('无法读取文件，请先将它存到本机。'));reader.readAsArrayBuffer(file)});
+    if(ticket!==version)return;
+    src=parseMidi(bytes);el('title').value=clean(file.name.replace(/\.midi?$/i,''))||'未命名乐曲';
+    text('help','相同编号会合并。鼓轨与旋律分开。'+(src.tempos?src.tempos+' 个速度标记已换算为毫秒。':'无速度标记，按 120 BPM 换算。'));
+    render();
+  }catch(e){if(ticket===version){src=null;render();clearOutput();setStatus(e.message,true);text('notice',e.message)}}
+}
+el('choose').onclick=()=>el('file').click();
+el('file').onchange=e=>{const f=e.target.files[0];e.target.value='';loadFile(f)};
+for(const evt of ['dragover','drop'])window.addEventListener(evt,e=>e.preventDefault());
+el('zone').ondragover=()=>el('zone').classList.add('drag');
+el('zone').ondragleave=()=>el('zone').classList.remove('drag');
+el('zone').ondrop=e=>{el('zone').classList.remove('drag');loadFile(e.dataTransfer.files[0])};
+function manual(){
+  if(!output)return;el('backup').hidden=false;
+  const box=el('text');box.value=output;box.focus();box.select();box.setSelectionRange(0,output.length);
+  text('message','请复制下方全部文本，再回到游戏。');
+}
+el('manual').onclick=manual;
+el('copy').onclick=async()=>{
+  if(!output)return;const current=edit;
+  try{if(!window.isSecureContext||!navigator.clipboard)throw Error('manual');
+    await navigator.clipboard.writeText(output);
+    if(current===edit)text('message','已复制。请回游戏打开曲库。');
+  }catch(e){if(current===edit)manual()}
+};
+el('save').onclick=()=>{
+  if(!output)return;
+  const url=URL.createObjectURL(new Blob([output],{type:'application/json'})),a=document.createElement('a');
+  a.href=url;a.download=el('title').value.trim().replace(/[\\/:*?"<>|]/g,'_')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+</script></body></html>
