@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常用函数 · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>6f43a11a</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>常用函数</h1><p>130 个客户端函数，读写法和用途</p>
+<div class="tools"><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec"><b>【通信与计时】</b>
+payload()  本轮收到的数据。emit(消息名[,值])  异步回传。log(值)  写回方块输出，每条最多 300 字。
+listen(事件名,函数名)  订阅本地事件。unlisten([事件名])  退订，省略则全部退订。
+after(秒,函数名)  执行一次。every(秒,函数名)  重复执行。cancel(编号)  取消计时。最多 64 个计时器。
+<b>【玩家、世界与镜头】</b>
+me()  本人 id。pos()  方块坐标。foot([实体])  脚下位置，默认本人。block_at(坐标)  返回 [方块名,附加值] 或空。
+camera()  包含 pos、rot、forward、fov 的表。aim()  准星或触屏选择结果。ray([距离])  镜头前方命中列表，默认 16 格，最多 128 格。
+screen(世界坐标)  返回 screenX、screenY、depth、isInScreen，使用视口像素。画布单位请用 screen_pos 和 ui_ray。
+fov([角度,秒])  无参读取，角度范围 30 至 110。未给时长时持续到恢复或脚本结束。
+<b>【反馈与资源】</b>
+tip(文字)  短提示。sound(音效[,音量,音调])  本地播放一次。progress(标题,当前,目标[,秒])  个人进度。clear()  清理本方块的个人显示。
+mark(文字,坐标[,秒])  文字板。particle(粒子名,坐标[,秒])  基岩版粒子。remove(编号或图形)  提前释放。标记、粒子及绘图默认 5 秒。
+<b>【原生调用】</b>
+comp(目标,组件名)  取组件。call(对象,方法名[,参数列表])  调用。api(函数名[,参数列表])  调全局函数。enum("AttrType.HEALTH")  取枚举。
+components()  列出目录。methods(对象)  本机可见方法。get(表,键[,默认值])  安全取值。
+<b>【按用途查找】</b>
+方括号表示可选参数或向量。RGB 和 RGBA 每一项用 0 至 1。传入坐标写 [x,y,z]，多参数传列表。临时绘图等最长保留 60 秒。音效名、骨骼、模型、粒子和动画需要本机已加载的资源。
+<b>【世界与寻路】</b>
+dimension()  当前维度编号
+clock()  世界时间，游戏刻
+height(x,z)  地形最高方块高度，未加载返回 null
+biome(坐标)  群系名
+chunk(方块坐标)  返回区块坐标 [x,z]
+block_name(坐标)  方块标识符，未加载返回空文本
+block_data(方块坐标)  客户端可见的方块实体数据，可能为空，不含箱内物品
+scores()  侧边栏已显示的玩家记分项列表
+objectives()  侧边栏已显示的记分准则列表
+path_to(目标[,水中])  本地寻路，返回途经点列表。失败返回空列表，末点未必到达目标
+<b>【玩家与实体】</b>
+players()  客户端可见的玩家编号列表
+around(半径[,实体])  周围实体编号列表，默认以自己为中心
+player_name([实体])  实体显示名，默认自己
+type_id(实体)  实体标识符
+alive(实体)  生物是否存活
+health([实体])  当前生命值
+max_health([实体])  生命上限
+attribute(属性[,实体])  例如 attribute(枚举值) 或 attribute("HEALTH")
+effects([实体])  状态效果列表
+has_effect(效果名[,实体])  是否有指定效果
+food()  当前饥饿值
+armor()  当前护甲值
+air()  当前氧气值
+state(状态名[,实体])  sneaking、sprinting、moving、riding、swimming、gliding、water、ground、lava
+motion([实体])  运动向量
+rot([实体])  俯仰与朝向
+input_vec()  本地移动输入向量
+game_mode([玩家])  游戏模式编号，默认自己
+experience()  本地玩家总经验值，查询失败返回 -1
+can_see(目标[,距离])  从本人头部检查视线，默认 8 格
+bone(实体,骨骼名)  骨骼的世界坐标
+molang(表达式[,实体])  本地计算并返回值
+<b>【背包】</b>
+held()  主手物品表，空手返回空表
+offhand()  副手物品表
+slot()  选中的快捷栏槽位，从 0 开始
+hotbar()  快捷栏九格，空格为 null
+inventory([序号])  本人背包列表或指定槽，空槽返回空表
+item_info(物品标识符[,附加值])  物品基础资料
+item_name(物品表)  兼容新旧键名，空手返回空文本
+item_count(物品标识符)  统计本人背包中该物品的总数
+item_label(物品标识符[,附加值])  当前语言的物品显示名
+<b>【准星、触屏与坐标换算】</b>
+aim_block()  准星或触屏选中方块的整数坐标，未命中返回 null
+aim_entity()  当前选中的实体编号，未命中返回 null
+forward()  镜头朝向单位向量
+eye()  摄像机世界坐标
+ahead(距离)  沿镜头朝向前进指定格数的位置
+screen_size()  返回游戏画布宽高
+viewport()  视口像素宽、高、X 偏移、Y 偏移
+fps()  本地帧率
+screen_pos(世界坐标)  转为画布坐标 [x,y]，屏幕外返回 null
+screen_ray(x,y)  视口像素坐标转世界射线
+ui_ray(x,y)  画布坐标转世界射线，返回 origin 和 direction
+touch_pos()  点击屏幕的位置，放在 TapBeforeClientEvent 或 TapOrHoldReleaseClientEvent 回调内使用
+distance(起点,终点)  两个三维坐标间的距离
+offset(坐标,x,y,z)  坐标偏移
+lerp(起点,终点,比例)  数字或坐标插值
+angle(起点,终点)  从起点看向终点的俯仰与偏航
+direction([俯仰角,偏航角])  旋转角转单位方向向量
+<b>【文字、声音与粒子】</b>
+hint(文本)  个人短提示
+corner(文本)  屏幕左侧通知
+sound_at(音效,坐标[,音量,音调])  指定位置播放一次，返回音效编号
+ui_sound(音效[,音量,音调])  本人界面音效，返回音效编号
+stop_sound(音效编号[,淡出秒数])  仅限本脚本播放的音效
+follow_mark(文字,实体[,高度,秒])  跟随实体的文字，返回 remove 可用的编号
+move_mark(编号,坐标)  移动 mark 创建的文字
+rename_mark(编号,文字)  更新标记内容
+burst(方块标识符,坐标[,附加值])  方块破碎粒子，保留实际方块
+bind_particle(粒子名,实体,骨骼[,秒])  绑定后返回 remove 可用的编号
+<b>【空间绘图】</b>
+line(起点,终点[,RGB,秒])  线段
+arrow(起点,终点[,RGB,秒])  指向终点的箭头
+box(中心,三维尺寸[,RGB,秒])  长方体线框
+circle(中心,半径[,RGB,秒])  水平圆圈
+sphere(中心,半径[,RGB,秒])  球体线框
+outline(方块坐标[,RGB,秒])  沿方块边缘描框
+draw_text(坐标,文字[,RGB,秒])  世界空间绘图文字
+color(图形,RGB)  更新绘图颜色
+move_shape(图形,坐标)  更新图形位置
+<b>【镜头、天空与后处理】</b>
+view([模式,秒])  无参读取。0 第一人称，1 背后，2 正面
+camera_offset(偏移[,秒])  第三人称镜头偏移
+look_at(镜头位置,目标位置[,秒])  临时固定镜头朝向目标，最多15秒
+release_camera()  解除本脚本的固定镜头并恢复视野、偏移和视角
+sky(RGBA[,秒])  临时天空颜色
+fog(RGBA[,秒])  临时雾色
+fog_range(近距,远距[,秒])  设置雾范围
+brightness(亮度[,秒])  环境亮度 0 到 1
+stars(亮度[,秒])  星光亮度 0 到 1
+blur(半径[,秒])  临时高斯模糊
+vignette(RGB,半径[,秒])  临时暗角
+<b>【客户端实体、模型与特效】</b>
+local_entity(标识符,坐标[,旋转,秒])  创建客户端实体，返回实体编号
+move_local(实体编号,坐标[,旋转])  调整本脚本创建的客户端实体
+free_model(模型名,坐标[,秒])  创建已装入资源包的自由模型并返回模型编号
+move_model(模型编号,坐标)  移动本脚本的自由模型
+model_anim(模型编号,动画名[,循环])  播放自由模型动画
+frame_fx(资源路径,坐标[,秒])  创建并播放序列帧
+engine_fx(资源路径,坐标[,秒])  创建并播放网易粒子
+dispose(类别,编号)  释放 entity、frame、effect、bound 或 model
+<b>【查询与调用】</b>
+native(组件名,方法名[,参数列表,实体])  comp 和 call 的简写，默认以世界为目标
+supports(组件名,方法名)  查询本版本目录是否登记
+events()  列出可监听的客户端事件</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>

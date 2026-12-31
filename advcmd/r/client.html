@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客户端入门 · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>38773e16</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c">脚本指南</a><b>客户端</b><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>客户端入门</h1><p>双端通信、生命周期、木棍测距完整脚本</p>
+<div class="tools"><button data-copy="snippet">复制测距脚本</button><pre id="snippet" hidden>on start {
+    listen("ServerItemUseOnEvent", "measure");
+}
+
+int measure(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p, [e.x, e.y, e.z]);
+    return 1;
+}
+
+// @client
+var from = null;
+var timer = 0;
+var shapes = [];
+
+int reset_line() {
+    for (var s in shapes) { remove(s); }
+    shapes = [];
+    from = null;
+    cancel(timer);
+    return 1;
+}
+
+on start { listen("OnLocalPlayerStartJumpClientEvent", "jump"); }
+int jump(table e) { return reset_line(); }
+on pause { reset_line(); }
+
+on run {
+    var xyz = payload();
+    var point = offset(xyz, 0.5, 1.02, 0.5);
+    if (from == null) {
+        reset_line();
+        from = point;
+        push(shapes, outline(xyz, [0.2, 1, 0.7], 30));
+        timer = after(30, "reset_line");
+        tip("起点已选，30 秒内点终点。跳跃取消");
+        return;
+    }
+    var start = from;
+    reset_line();
+    if (distance(start, point) == 0) { tip("已取消测距"); return; }
+    var meters = round(distance(start, point) * 10) / 10.0;
+    var mid = lerp(start, point, 0.5);
+    push(shapes, line(start, point, [0.2, 1, 0.7], 8));
+    push(shapes, outline(xyz, [1, 0.8, 0.2], 8));
+    push(shapes, mark(meters + " 格", offset(mid, 0, 0.4, 0), 8));
+    tip("直线距离 " + meters + " 格");
+    timer = after(8, "reset_line");
+}</pre><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec"><b>【先试一次】</b>
+管理员用创造模式点击方块 → 示例模板 → 木棍测距 → 填入。返回编辑页，选「保持运行」并保存。填入会替换编辑区，请先保留原稿。
+在方块 16 格内，拿木棍点一个地面方块，再点另一个。两个方块顶面中心之间显示直线距离，8 秒后清除。跳跃可取消，起点保留 30 秒。换玩家各量各的。
+<b>【执行顺序】</b>
+在编辑器里写一份脚本。单独一行 // @client 分开两端。上半段运行在服务端，client(pid,数据) 把下半段发给指定玩家。客户端代码会下发给玩家，勿写入秘密。
+首次运行客户端顶层、on start、on run。后续 client 更新 payload()，只触发 on run。只在 on start 登记监听，重复发送时复用或释放旧对象。
+断电触发 on pause 并清理本地表现，变量与计时器暂停。恢复供电执行 on resume，需要重建表现。换脚本、拆除、跨维度或 client_off(pid) 会结束。返回后需要再次触发。
+<b>【双向消息】</b>
+服务端 on start 先 receive("marked","report")。回调例 int report(str p, str text) { log(text); return 1; }。客户端用 emit("marked","已标记") 异步发送。
+回调第一个参数由服务端确定，第二个参数是消息值。消息只能作为请求。发奖、扣费或修改世界前，服务端要核验资格、位置、数量、冷却和重复提交。
+消息名限 1 到 48 字，不能以 $ 开头。数据用普通值、列表及文本键的表，深度最多 5，键和值等共 128 项，文本合计 2048 字节或字符。每秒最多回传 12 条，含 log。
+<b>【完整脚本】</b>
+on start {
+    listen("ServerItemUseOnEvent", "measure");
+}
+
+int measure(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p, [e.x, e.y, e.z]);
+    return 1;
+}
+
+// @client
+var from = null;
+var timer = 0;
+var shapes = [];
+
+int reset_line() {
+    for (var s in shapes) { remove(s); }
+    shapes = [];
+    from = null;
+    cancel(timer);
+    return 1;
+}
+
+on start { listen("OnLocalPlayerStartJumpClientEvent", "jump"); }
+int jump(table e) { return reset_line(); }
+on pause { reset_line(); }
+
+on run {
+    var xyz = payload();
+    var point = offset(xyz, 0.5, 1.02, 0.5);
+    if (from == null) {
+        reset_line();
+        from = point;
+        push(shapes, outline(xyz, [0.2, 1, 0.7], 30));
+        timer = after(30, "reset_line");
+        tip("起点已选，30 秒内点终点。跳跃取消");
+        return;
+    }
+    var start = from;
+    reset_line();
+    if (distance(start, point) == 0) { tip("已取消测距"); return; }
+    var meters = round(distance(start, point) * 10) / 10.0;
+    var mid = lerp(start, point, 0.5);
+    push(shapes, line(start, point, [0.2, 1, 0.7], 8));
+    push(shapes, outline(xyz, [1, 0.8, 0.2], 8));
+    push(shapes, mark(meters + " 格", offset(mid, 0, 0.4, 0), 8));
+    tip("直线距离 " + meters + " 格");
+    timer = after(8, "reset_line");
+}</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>

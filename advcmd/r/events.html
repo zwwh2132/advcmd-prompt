@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地事件 · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>9c7be5bb</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>本地事件</h1><p>事件名、回调字段、键鼠和触屏</p>
+<div class="tools"><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec"><b>【客户端监听】</b>
+on start { listen("OnLocalPlayerStartJumpClientEvent","jump"); }
+int jump(table e) { tip("跳跃"); return 1; }
+以下 107 个事件列出回调表可用的字段名。使用 get(e,"字段名",默认值) 处理缺失字段。事件为本地副本，设置 cancel 或 ret 不会修改游戏原事件。
+按键只接收游戏 HUD 内的 OnKeyPressInGame。部分事件依赖设备、引擎配置、相关资源或指定时机。过大或含原生对象的事件表会跳过。
+on tick(30) 约一秒一次。OnScriptTickClient 每秒约 30 次。避免在逐帧事件里创建对象或每帧向服务端回传。
+PhysXPostSimulateClientEvent  dimensionId deltaTime
+PhysXPreSimulateClientEvent  dimensionId deltaTime
+PhysxTouchClientEvent  touch lost
+PhysxTriggerClientEvent  found lost
+AddEntityClientEvent  id posX posY posZ dimensionId isBaby engineTypeStr itemName auxValue
+AddPlayerAOIClientEvent  playerId
+AddPlayerCreatedClientEvent  playerId
+ChunkAcquireDiscardedClientEvent  dimension chunkPosX chunkPosZ
+ChunkLoadedClientEvent  dimension chunkPosX chunkPosZ
+GameRenderTickEvent  无参数
+OnLocalPlayerStopLoading  playerId
+OnScriptTickClient  无参数
+RemoveEntityClientEvent  id
+RemovePlayerAOIClientEvent  playerId
+ApproachEntityClientEvent  playerId entityId
+EntityModelChangedClientEvent  entityId newModel oldModel
+EntityStopRidingEvent  id rideId exitFromRider entityIsBeingDestroyed switchingRides cancel
+HealthChangeClientEvent  entityId from to
+LeaveEntityClientEvent  playerId entityId
+OnGroundClientEvent  id
+OnMobHitMobClientEvent  mobId hittedMobList
+StartRidingClientEvent  actorId victimId
+CameraMotionStartClientEvent  motionId
+CameraMotionStopClientEvent  motionId remove
+DimensionChangeFinishClientEvent  playerId fromDimensionId toDimensionId toPos
+ExtinguishFireClientEvent  pos playerId cancel
+GameTypeChangedClientEvent  playerId oldGameType newGameType
+OnLocalPlayerActionClientEvent  actionType
+OnLocalPlayerStartJumpClientEvent  无参数
+OnPlayerHitBlockClientEvent  playerId posX posY posZ blockId auxValue
+PerspChangeClientEvent  from to
+PlayerAttackEntityEvent  playerId victimId damage isCrit
+PlayerPermissionChangeClientEvent  causePlayerId playerId oldPermission newPermission changeCause
+UpdatePlayerSkinClientEvent  playerId
+BlockAnimateRandomTickEvent  blockPos blockName auxData
+ClientBlockUseEvent  playerId blockName aux cancel x y z clickX clickY clickZ
+FallingBlockCauseDamageBeforeClientEvent  fallingBlockId fallingBlockX fallingBlockY fallingBlockZ blockName dimensionId collidingEntitys fallTickAmount fallDistance isHarmful fallDamage
+ModBlockEntityLoadedClientEvent  posX posY posZ dimensionId blockName
+ModBlockEntityRemoveClientEvent  posX posY posZ dimensionId blockName
+ModBlockEntityTickClientEvent  posX posY posZ dimensionId blockName
+OnAfterFallOnBlockClientEvent  entityId posX posY posZ motionX motionY motionZ blockName calculate
+OnEntityInsideBlockClientEvent  entityId dimensionId slowdownMultiX slowdownMultiY slowdownMultiZ blockX blockY blockZ blockName cancel
+OnModBlockNeteaseEffectCreatedClientEvent  effectName id effectType blockPos
+OnStandOnBlockClientEvent  entityId dimensionId posX posY posZ motionX motionY motionZ blockX blockY blockZ blockName cancel
+PlayerTryDestroyBlockClientEvent  x y z face blockName auxData playerId cancel
+ShearsDestoryBlockBeforeClientEvent  blockX blockY blockZ blockName auxData dropName dropCount playerId dimensionId cancelShears
+StartDestroyBlockClientEvent  pos blockName auxValue playerId cancel face
+StepOffBlockClientEvent  blockX blockY blockZ entityId blockName dimensionId
+StepOnBlockClientEvent  cancel blockX blockY blockZ entityId blockName dimensionId
+ActorAcquiredItemClientEvent  actor secondaryActor itemDict acquireMethod
+ActorUseItemClientEvent  playerId itemDict useMethod
+AnvilCreateResultItemAfterClientEvent  playerId itemShowName itemDict oldItemDict materialItemDict
+ClientItemTryUseEvent  playerId itemDict cancel
+ClientItemUseOnEvent  entityId itemDict x y z blockName blockAuxValue face clickX clickY clickZ ret
+ClientShapedRecipeTriggeredEvent  recipeId
+CraftUpdateResultItemClientEvent  playerId itemDict
+GrindStoneRemovedEnchantClientEvent  playerId oldItemDict additionalItemDict newItemDict exp
+InventoryItemChangedClientEvent  playerId slot oldItemDict newItemDict
+ItemReleaseUsingClientEvent  playerId durationLeft itemDict maxUseDuration cancel
+LiquidClippedClientEvent  playerId blockName aux blockPos dimensionId floatPos
+OnCarriedNewItemChangedClientEvent  itemDict
+PlayerAddCustomContainerItemClientEvent  beforeItemDict changedItemDict afterItemDict collectionName collectionType collectionIndex x y z
+PlayerRemoveCustomContainerItemClientEvent  beforeItemDict changedItemDict afterItemDict collectionName collectionType collectionIndex x y z
+PlayerTryAddCustomContainerItemClientEvent  itemDict collectionName collectionType collectionIndex x y z cancel
+PlayerTryDropItemClientEvent  playerId itemDict cancel
+PlayerTryPutCustomContainerItemClientEvent  itemDict collectionName collectionType collectionIndex x y z cancel
+PlayerTryRemoveCustomContainerItemClientEvent  itemDict collectionName collectionType collectionIndex x y z cancel
+StartUsingItemClientEvent  playerId itemDict
+StopUsingItemClientEvent  playerId itemDict
+AttackAnimBeginClientEvent  id
+AttackAnimEndClientEvent  id
+WalkAnimBeginClientEvent  id
+WalkAnimEndClientEvent  id
+ClientChestCloseEvent  playerId x y z fullName auxData dimensionId isLargeChest
+ClientChestOpenEvent  playerId x y z fullName auxData dimensionId isLargeChest
+ClientPlayerInventoryCloseEvent  无参数
+ClientPlayerInventoryOpenEvent  isCreative cancel
+GridComponentSizeChangedClientEvent  path
+HudButtonChangedClientEvent  changedList
+OnItemSlotButtonClickedEvent  slotIndex
+PopScreenAfterClientEvent  screenName screenDef
+PopScreenEvent  screenName screenDef
+PushScreenEvent  screenName screenDef
+ScreenSizeChangedClientEvent  beforeX beforeY afterX afterY
+OnMusicStopClientEvent  musicName
+PlayMusicClientEvent  name cancel
+PlaySoundClientEvent  name pos volume pitch cancel
+ClientJumpButtonPressDownEvent  continueJump
+ClientJumpButtonReleaseEvent  无参数
+GetEntityByCoordEvent  无参数
+GetEntityByCoordReleaseClientEvent  无参数
+HoldBeforeClientEvent  cancel
+LeftClickBeforeClientEvent  cancel
+LeftClickReleaseClientEvent  无参数
+MouseWheelClientEvent  direction
+OnBackButtonReleaseClientEvent  无参数
+OnClientPlayerStartMove  无参数
+OnClientPlayerStopMove  无参数
+OnGamepadKeyPressClientEvent  screenName key isDown
+OnGamepadStickClientEvent  key x y
+OnGamepadTriggerClientEvent  key magnitude
+OnKeyPressInGame  screenName key isDown
+OnMouseMiddleDownClientEvent  isDown mousePositionX mousePositionY
+RightClickBeforeClientEvent  cancel
+RightClickReleaseClientEvent  无参数
+TapBeforeClientEvent  cancel
+TapOrHoldReleaseClientEvent  无参数</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>

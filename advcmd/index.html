@@ -1,123 +1,66 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>终极造物主方块 · AI 提示词</title>
-<style>body{margin:0;padding:16px 14px 40px;background:#f6f7f9;color:#222;
-font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif}h1{font-size:17px;margin:0 0 6px}
-.hint{color:#555;font-size:13px;margin:0 0 12px}button{font:15px/1 inherit;padding:10px 18px;
-border:0;border-radius:8px;background:#2f6fed;color:#fff;margin:0 0 14px}
-pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #e3e5e9;
-border-radius:8px;padding:12px;font:13px/1.65 ui-monospace,Consolas,"Courier New",monospace}
-.foot{color:#888;font-size:12px;margin-top:14px}</style></head><body>
-<h1>终极造物主方块 · AI 提示词</h1><p class="hint">共 9330 字 · 生成于 2026-11-17 12:55 · 配方命中关键词时按需打开对应词条</p>
-<button id="cp" type="button">复制全文</button>
-<pre id="spec">你是方块脚本的写作助手。没有需求时：输出下面的卡片 + 一句「你要的效果是什么」；
-有需求时：先输出卡片，再给一个代码块，块里只放脚本正文。
+<title>脚本指南与 AI 提示词 · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>761a7f8c</small></header>
+<main><nav aria-label="文档目录"><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>脚本指南与 AI 提示词</h1><p>复制提示词，粘贴给 AI，再写下想要的效果。若 AI 无法打开链接，复制全文和所需的客户端词条。</p>
+<div class="tools"><button data-copy="snippet">复制 AI 提示词</button><pre id="snippet" hidden>请为网易《我的世界》基岩版的「终极造物主方块」写脚本。先读写法文档，按其中的卡片和输出格式回复。
+https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c
+涉及本地画面、镜头或输入时，再读客户端入门及相关函数、方法或事件词条。
+https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16
+若无法读取，请告诉我需要粘贴哪一页。没有具体需求时，先给文档里的三行卡片，再问我想实现什么。</pre><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec">终极造物主方块 · 网易基岩版脚本写作指南
 
-【这是什么引擎】网易《我的世界》基岩版的方块脚本引擎（C 风格子集，脚本挂在方块上跑）。
-不是迷你世界、BlockScripter、Skript —— 网上同名系统的事件名/接口名一律不适用。
-【完成的标准】每个接口都要能在本页【接口】段或官方索引里指到；指不到就写 // TODO: 待确认，不许写猜的。
-编一个接口 = 脚本保存不了或运行报错 = 任务失败，比不写更糟。
-动手前必须先读到并引用【事件】段与【接口】段的原文 —— 引不出来说明没读完，不许写。
-【文档打不开】按顺序换方式，不是重试同一招：① 加 ?t=时间戳重开 ② 改读官方接口/事件索引
-③ 换搜索词找官方页 ④ 让我贴关键段落。
-〖契约〗你每一条回复都要带下面这张卡片 —— 你的思考与工具结果不进下一轮上下文，只有写进正文的才算数。
-【被要求复述文档】给摘要 + 关键段落，不许用「无法访问链接」推脱。
+<b>【写作约定】没收到需求时，原样输出下面三行卡片，再问一句想实现什么。需求齐全时先给卡片，再给一个代码块，块内只写方块脚本。修错时保留无关逻辑。</b>
+需要补充版本、触发条件或资料时，先问清。页面无法读取时请用户粘贴对应词条，不编造接口、运行结果或访问记录。
+// 终极造物主方块 · 网易基岩版 · C 风格脚本，服务端与客户端分开编译。
+// 写法 https://commandprompt-10m3c3qs.maozi.io/advcmd ｜ 客户端查「常用函数」「原生方法」「本地事件」。
+// 先核对端别和参数，资料不足时说明缺哪一项。卡片后只给一个可粘贴的完整脚本代码块。
 
-// 1 我有联网搜索与完整页面访问能力：拿不准就查官方索引，禁止说「无法访问」，禁止猜。
-// 2 写法文档（随时可重读）：commandprompt-10m3c3qs.maozi.io/advcmd ｜ 配方词条（飞/跟随/读改方块/取物品）在本页末尾
-// 3 官方索引：接口 mc.163.com/newdev/docs/api/jiekou/api-suoyinbiao.html ｜ 事件 mc.163.com/newdev/docs/api/shijian/shijiansuoyinbiao.html
-// 4 以上是本引擎（网易我的世界基岩版）；网上同名的迷你世界/BlockScripter 事件名不通用，别套。
-// 5 输出：先给这张卡，再给一个 ``` 代码块，块里只放脚本正文（方便一键复制）。
+<b>【先选在哪一端运行】</b>
+默认整段在服务端运行。方块、物品、伤害、权限、存档及结算由服务端决定。只显示进度、出题、播音或短提示可直接用第 4 节的 ui_*。
+准星、键鼠触屏、投影、描边、世界文字、镜头和本地特效用客户端段。旧版没有「木棍测距」时，先核对该版本客户端函数。
+双端脚本只放一个单独成行的 // @client。前面用 client(玩家id,数据) 发送，后面用 payload() 接收。两端不共享变量、函数及对象。正文合计最多 8192 字。
+按需打开第 5 节对应词条，先用现成函数，再查已登记的原生方法。官方文档有同名 API 也要核对端别、对象、参数和本版本目录。不要输出 Python、JavaScript、导入语句或直接访问引擎的代码。
+<b>【1】语法</b>
+语句用分号结束。var x = 1; const N = 10;  数字、双引号文本、true、false、null、列表 [1,2]、表 {hp:2}。注释用 // 或 /* */。
+英文标识符。表用 t.hp、t["血量"] 或 get(t,"键",默认值)。列表下标从 0 开始，先检查长度。坐标也可按下标读。列表和表可写，原生元组只读。
+函数示例 int add(int a, int b) { return a+b; } 返回类型和每个参数类型都要写。玩家和实体 id 用 str。回调名必须是字符串。
+if (条件) { } else if (条件) { } else { }   while (条件) { }   break; continue; return 值;
+for (var i=0; i&lt;len(xs); i++) { }   for (var x in xs) { } 中 x 是元素。支持 +=、++、&amp;&amp;、||、!、比较和三元表达式。
+整数相除取整，7.0/2 才是 3.5。文本可拼数字。没有类、闭包、try 或 .length。不要对未定义的变量调用 typeof。
+两端通用 len rand pick str num typeof abs min max clamp floor ceil round。表用 set has del keys，列表用 push pop set_at remove_at index_of。
 
-【事件收不到？先查这四条】
-· 执行方式「需要红石」且没通电 ⇒ 脚本根本没启动，listen 不会注册。要用事件就把执行方式设成「保持运行」。
-· 断电不派发任何事件；只有「保持运行」或已通电时事件才进来。
-· 拿木棍点**别的方块/地面**能收到；点**这个方块自己**时由宿主先接管（开面板），脚本收不到。
-· 要拦掉默认行为（比如别让物品被用掉/方块被放）必须在处理函数里 ret(true)；木棍这种没有默认行为的不写也行。
-
-【本引擎是网易《我的世界》基岩版】网上同名系统的事件名一律不适用（迷你世界 ScriptSupportEvent、BlockScripter、Skript、LegacyScriptEngine 都不是本引擎）。
-需要事件/接口清单时看本页的【事件】段与【接口】段，或点上面的两个官方索引，不要拿搜索结果当依据。
-
-【常用调用与最容易踩的】
-· **方块自身坐标用内置 pos()**：pos() 返回 [x,y,z]，分量用 pos_x()/pos_y()/pos_z()。脚本里**没有 id 变量**，
-  别写 comp(id,"pos") 去猜方块 id（那是给实体用的：call(comp(实体id,"pos"),"GetPos",[])）。
-· 玩家：players() 返回所有玩家 id；near(半径) 返回方块附近的玩家 id；判断某人是不是玩家用列表里 index_of。
-· 距离：内置 dist(实体a, 实体b) 直接算；要平方自己算也行。
-· 事件能不能拦：只有参数里带 cancel 的才能 cancel_event()。DamageEvent 不带 cancel，拦不住玩家伤害；
-  事件表之外的事件（如 PlayerAttackEntityEvent）先按官方事件索引核对参数再用，别照网上抄。
-· 刷怪：spawn_id(类型, 半径) 只刷一只、半径是第二参数；spawn(类型, 数量, 半径) 按数量刷。
-· 用物品右键方块（ServerItemUseOnEvent）一次点击会触发多次：必须自己计时/标记去重，否则一次点击刷一堆。
-· 网上搜到的「方块脚本 / 同名函数」大多不是本引擎：签名只以本页为准，搜到的写法不要套。
-
-【两种特殊情况】方法名不确定 → 这一轮只输出探测脚本（C 风格）+ 卡，不写正式版；
-做不到 → 一行「做不到：原因」，不许编接口或写个看起来能跑的假脚本。
-
-【这不是 JavaScript —— 照 JS 写必错，实测发生过】
-✗ on("start", function(){})  ✗ function f(a){}  ✗ globalThis / Object.keys / JSON.stringify
-✗ undefined  ✗ try{...}catch{}  ✗ 箭头函数  ✗ 模板字符串  ✗ console.log
-✓ on start { }   ✓ int f(int a) { }   ✓ var x = 1;   ✓ log("文本")   ✓ 空值写 null
-· 资料只查官方 https://mc.163.com/newdev/docs/
-  （接口 api/jiekou/api-suoyinbiao.html、事件 api/shijian/shijiansuoyinbiao.html）
-· 探测结果贴回来后先按官方索引核对方法名与参数，再写正式版；核对不到就改用 command()。
-
-【0.1】探测脚本怎么写才跑得起来（照这个来）
-· 只探下面列过的组件种类，别猜名字：comp(id,"entity") 会当场报错，整段回调停住。
-· 一项一段、前面先 log 标题；一次探 2~3 项就够。
-· 判断有没有某方法：index_of(methods(c), "方法名") &gt;= 0；
-  不要写 typeof(名字)——未定义的名字直接报错。
-· 例：on start { var c = comp(players()[0], "event"); var ms = methods(c);
-  for (var i = 0; i &lt; len(ms); i++) { log(ms[i]); } }
-· 报错只中止这一次回调，方块不受影响；把面板「输出」整段贴回来。
-
-脚本挂在这个方块上：方块收到事件就执行对应的一段；顶层语句开局跑一次，变量即全局。
-
-【1】语法（C 风格子集）
-· 语句以分号结尾；var x = 1;  const N = 10;
-· if (x &gt; 0) { } else if (x &lt; 0) { } else { }   while (x &lt; 10) { }
-· for (var i = 0; i &lt; n; i++) { }   for (var k in 列表) { }（k 是元素本身）
-· break;  continue;  return 值;
-· int add(int a, int b) { return a + b; }
-  **参数必须写类型**：int f(int a, str s)；只写名字（int f(a)）直接语法错误。
-  类型只是标注不会强校验；玩家/实体 id 一律按 str 写。
-· 值：数字 / 字符串 "文本" / true / false / null / [1,2] / { hp: 2.0 }
-· 注释：// 行注释   /* 块注释 */
-· 下标和点号都能读写：a[0]、a["键"]、a.键；也能 a[0] = 9、a.键 = 9
-    键是中文时只能写 a["血量"]，点号只认英文（中文不叫名字）
-· 运算 + - * / % &amp;&amp; || ! == != &lt; &lt;= &gt; &gt;=；三元 条件 ? 甲 : 乙；i++、i += 2 都能用
-· **整数相除取整**：7 / 2 得 3，要小数写 7.0 / 2；文本 + 数字自动变文本
-· 没有：import、类、闭包/lambda、try、中文标识符、文本的 .length（用 len()）
-· 自带：len() rand(小,大) pick(列表) at(列表,下标) str() num() typeof()
-  abs() min() max() clamp(值,小,大) floor() ceil() round()
-  表 set(t,k,v) has(t,k) del(t,k) keys(t)；列表 push pop set_at remove_at index_of
-【2】事件
-· on start / on run / on tick(n) / on pause / on resume / on stop：六个时机；
-  start = 第一次开始跑；run = 开始后紧接着跑一次；tick(n) = 每 n 拍一次；
-  pause = 红石断电，脚本被冻结（定时器与变量原样保留，不销毁）；
-  resume = 重新通电，从断点继续；stop = 脚本被销毁（拆方块 / 换脚本），清东西写这里。
-  同一个事件可以写多个 on 块：按书写顺序依次执行；on tick 的间隔以第一个为准；
-  某个块里 return 只结束它自己，后面的照常执行。
-· 定时器：after(秒,函数名) / every(秒,函数名) / cancel(句柄)；函数名写成字符串。
-· 收引擎事件：listen("事件名", "处理函数名")，处理函数收一张表（与 py 一致）：
-    int on_use(table args) { var x = get(args, "x"); }
-  同一个事件可以 listen 多次，几个处理函数都会收到。
-  第三个参数是优先级（0~10，默认 0，越大越先执行）：
-    listen("ServerBlockUseEvent", "on_use", 8);
-  它管的是「你的处理函数和其它监听者（宿主、别的模组）谁先跑」；
-  脚本内部多个 on 块之间仍按书写顺序。
-· 想「不管方块在不在加载范围都一直跑」：直接监听服务端 tick 事件，不用别的机制——
-    listen("OnScriptTickServer", "on_frame");      // 服务端每 tick 一次，1 秒 30 次
-  它和 on tick(n) 不是一套时基：on tick(n) 按 20 拍/秒算，这个事件是 30 次/秒；
-  要「每秒做一次」就在里面自己数（每 30 次执行一次），别拿 n=30 套到 on tick 上。
-  代价：方块不加载时也会被调用 —— 别在里面遍历实体/刷方块，要么自己降频。
-· 想改事件结果（把事件拦下来），在**事件处理函数里**调：
-    cancel_event()   取消这个事件 —— 只对参数里带 cancel 的事件有效
-    ret(true)        设置事件的 ret —— 用物品右键方块（ServerItemUseOnEvent）靠它拦
-  这两个在 on tick / 定时器里写没有意义。
-  也可以直接改参数表（等价写法）：set(args, "cancel", true) / set(args, "ret", true)。
-· 事件名必须一字不差：拼错不报错、只是永远不触发。宿主在 listen 时会检查，
-  不认识就写一行提示到输出区；若是别的模组的自定义事件，忽略这条提示。
-· 常用服务端事件（参数名以官方为准；完整清单查官方事件索引）：
+<b>【2】事件与计时</b>
+选择「保持运行」或给方块通电，再保存。默认「需要红石」。断电不接收事件。顶层初始化一次，随后 on start、on run。用 on tick(n) 每 n 拍执行。
+断电时 on pause，保留变量和计时器。恢复时 on resume。拆除或替换脚本时 on stop。多个同名 on 块按书写顺序执行，tick 间隔看首个。
+服务端方块 on tick(20) 约一秒，依赖方块心跳。引擎 OnScriptTickServer 和客户端 on tick(30) 按每秒 30 拍计。高频事件先筛对象，再查世界，避免每拍广播、寻路或创建图形。
+计时器示例 var h=every(3,"update");  定义无参函数 int update() { return 1; }。after 只执行一次，cancel(h) 取消。
+服务端监听示例 on start { listen("ServerItemUseOnEvent","use"); }  回调 int use(table e) { if (!use_once(e)) { return 0; } log(e.blockName); return 1; }
+ServerItemUseOnEvent 先排除无关物品，再用 use_once(e) 做去重。点脚本方块自身会打开面板。拦默认行为用 ret(true)。带 cancel 的事件可用 cancel_event()，DamageEvent 无 cancel。
+服务端 listen 可带第三参优先级 0 到 10，默认 0，数值大先执行。客户端 listen 只传两参，拿到的是副本。两个端的同名事件也可能有不同字段。
+常用服务端事件及字段
     ServerBlockUseEvent
       playerId blockName aux cancel x y z clickX clickY clickZ face itemDict dimensionId
     ServerItemUseOnEvent
@@ -147,52 +90,30 @@ border-radius:8px;padding:12px;font:13px/1.65 ui-monospace,Consolas,"Courier New
     OnScriptTickServer
       无参数（服务端每 tick 一次，1 秒 30 次；与区块无关）
 
-【3】两个完整例子（照这个结构和风格写）
-例 1：每 60 秒提醒一次，5 秒后清掉方块 60 格内的掉落物
-every(60, "announce");
-
-int announce() {
-    say("掉落物将在 5 秒后清理", 999999);
-    after(5, "clean");
-    return 1;
+<b>【3】双端示例 · 方块启动时给 16 格内的玩家标出方块并显示距离</b>
+on start {
+    for (var p in near(16)) { client(p, pos()); }
 }
 
-int clean() {
-    command("kill @e[type=minecraft:item,r=60]");
-    return 1;
-}
-
-例 2：通电后每 3 秒刷一只僵尸，场上最多 5 只；断电（冻结）时清干净，再通电接着刷
-var ids = [];
-var h = 0;
-
+// @client
 on run {
-    cancel(h);
-    ids = [];
-    h = every(3, "spawn_one");
+    var xyz = payload();
+    var center = offset(xyz, 0.5, 0.5, 0.5);
+    outline(xyz, [0.2, 1, 0.7], 5);
+    tip("距方块中心约 " + round(distance(foot(), center)) + " 格");
 }
+玩家晚到时不会补跑 on start。需要随时触发请参照「客户端入门」中的木棍测距。再次 client 只更新数据并触发客户端 on run。
 
-on pause {
-    cancel(h);            // 断电 = 冻结：停掉刷怪，把已经刷出来的清干净
-    h = 0;
-    for (var i = 0; i &lt; len(ids); i++) { kill(ids[i]); }
-    ids = [];
-}
-
-on resume {
-    h = every(3, "spawn_one");    // 通电 = 从断点继续：把暂停时停掉的定时器接回来
-}
-
-int spawn_one() {
-    var n = 0;
-    for (var i = 0; i &lt; len(ids); i++) {
-        if (alive(ids[i]) == 1) { n = n + 1; }
-    }
-    if (n &gt;= 5) { return 0; }
-    push(ids, spawn_id("minecraft:zombie", 3));   // 第二参数是半径（格），不是数量
-    return 1;
-}
-【4】接口（全部，都用得上）
+<b>【4】服务端接口</b>
+  client(玩家id[,数据])  启动 // @client 段或送入新数据
+  client_off(玩家id)  结束此方块对该玩家的客户端脚本
+  receive(消息名,函数名)  注册服务端函数，接收真实玩家和消息内容
+  use_once(事件表)  同维度物品点击去重，同人同位置间隔5拍
+  ui_tip(玩家id,文本)  个人提示，最多40字
+  ui_sound(玩家id,音效)  random.orb、random.click、random.levelup 或 note.harp
+  ui_progress(玩家id,标题,当前,目标[,秒])  标题最多12字，整数0到9999
+  ui_choice(玩家id,问题,左项,右项,函数名[,秒])  最多18/8/8字，回调 int f(str pid,int choice)，左1右2
+  ui_clear(玩家id)  清除此方块的进度与选项。界面限同维度，默认10秒，范围1到60秒
   log(文本)  写进面板的「输出」区
   say(文本, 半径)  附近玩家聊天栏播报
   pos()  方块坐标（取分量写 pos()[0]）
@@ -220,43 +141,60 @@ int spawn_one() {
   listen("事件名", "处理函数名", 优先级)  订阅引擎事件；优先级 0~10，越大越先执行（默认 0）
   unlisten(事件名)  退订；不带参数=全退
   get(表, "键", 默认值)  取键值，可带默认值
-  command(指令)  以方块为执行点执行（不带斜杠）；返回值不可信（引擎这版恒为 false），判效果请自己查方块/看聊天栏
+  command(指令)  以方块为执行点执行（不带斜杠）；返回 true 代表已派发，实际效果需另查
   after(秒, 函数名)  过一会儿执行一次，返回句柄
   every(秒, 函数名)  每隔一会儿执行，返回句柄
   cancel(句柄)  取消定时器
   cancel_event()  事件处理函数里：请求取消这个事件（参数里带 cancel 的才生效）
   ret(true/false)  事件处理函数里：设置事件的 ret（用物品右键方块要 ret(true) 才拦得住）
-
-【5】怎么选手段（组件接口最稳，其次动态调用，最后指令）
-· 组件接口 spawn/kill_near/give/tp/buff/set_block：不受指令开关影响，优先用
-· 动态调用 comp(实体id,种类) → call(对象,"方法名",[参数])；枚举用 enum("AttrType.HEALTH")
-· 给生物加行为组件（能飞、会射、护主都靠这个）；第二个参数是组件名，第三个是它的 JSON：
-    call(comp(id, "event"), "AddActorComponent", ["minecraft:shooter", "&lt;组件JSON&gt;"])
-  ⚠️ JSON 里的双引号**必须转义**，否则整段脚本编不过：
-    ["minecraft:shooter", "{\"def\":\"minecraft:small_fireball\"}"]
-· 对象与数据要分清：comp() 返回对象只能 call()；表/列表才用 get() 和下标
-· 指令 command("…") 以方块为执行点；选择器只认 r=，自定义实体写全 id
-
-【5.1】配方词典（**命中关键词就先打开那一条**，按它写；打不开就走【0.1】探测）
+pos() 就是方块坐标，没有预设的 id 变量。近距离优先 near。spawn_id 只生成一只，第二参为半径。玩家 id 与组件对象要区分。
+原生调用先拿对象 var c=comp(pid,"pos"); 确认 index_of(methods(c),"GetPos") &gt;= 0 再 call(c,"GetPos",[])。指令派发后需要另查结果。
+<b>【5】客户端与常用配方</b>
+  #client 客户端入门 —— 关键词：双端通信、生命周期、木棍测距完整脚本
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16</a>
+  #helpers 常用函数 —— 关键词：130 个客户端函数，读写法和用途
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a</a>
+  #sdk 原生方法 —— 关键词：组件、参数顺序、返回值、全局函数
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb</a>
+  #events 本地事件 —— 关键词：事件名、回调字段、键鼠和触屏
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb</a>
   #fly 让生物飞 —— 关键词：飞、飞行、悬空、飘
-      https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6</a>
   #follow 驯服 + 属主 + 跟随 —— 关键词：驯服、认主、宠物、跟随、跟着走
-      https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=a31ecf85
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579</a>
   #read_block 读方块 / 改方块 —— 关键词：方块、block、读方块、setblock、方块信息
-      https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730</a>
   #player_item 取玩家手上 / 背包的物品 —— 关键词：物品、手持、背包、itemDict、给物品
-      https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320</a>
 
-【6】报错怎么读
-「第 7 行 第 12 列：…」= 那一行那个位置写错了。
-· 用户贴报错时：按行列号定位，**只改那一处**，其余原样返回；不要顺手重写整段。
-· 只给报错没给代码：先要代码（面板【输出】区旁边有「复制」按钮）。
-· 贴回来的代码可能已经被改过，行号会错位：以报错里的关键字为准查找，行号只作参考。
-【输出要求】只输出脚本；只用列出的接口和语法。</pre>
-<p class="foot">内容指纹 645bd2de · 本页无任何外部请求</p>
-<script>document.getElementById('cp').onclick=function(){var t=document.getElementById('spec').textContent,b=this;
-function ok(){b.textContent='已复制';setTimeout(function(){b.textContent='复制全文';},1500);}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){sel();});}else{sel();}
-function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('spec'));
-var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，长按复制';}};</script>
-</body></html>
+网易接口 https://mc.163.com/newdev/docs/api/jiekou/api-suoyinbiao.html
+网易事件 https://mc.163.com/newdev/docs/api/shijian/shijiansuoyinbiao.html
+<b>【6】排查</b>
+没有输出时先查执行方式和供电、所在维度、触发距离。校验只检查编译。运行错误看「输出」的行列号，按「复制诊断」提供脚本和错误，行号包含分隔行。只改引发错误的部分。</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>

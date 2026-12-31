@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原生方法 · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>4e295ceb</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">常用函数</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>原生方法</h1><p>组件、参数顺序、返回值、全局函数</p>
+<div class="tools"><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec"><b>【先查后调】</b>
+var cam = comp(0,"Camera");
+if (index_of(methods(cam),"GetFov") &gt;= 0) { log(call(cam,"GetFov")); }
+同一调用的简写 native("Camera","GetFov")。实体示例 native("Attr","GetAttrValue",[enum("AttrType.HEALTH")],me())。
+世界组件用 0 或 null，实体组件用 me() 或实体 id。方法名区分大小写。组件名忽略大小写与下划线。旧名 block 指 BlockInfo，BlockTag 对应 CreateBlock。
+api("GetDirFromRot",[[0,90]]) 调全局函数。坐标、颜色、旋转写成列表。空返回用 null 判断，原生元组可用下标读。
+<b>【范围】</b>
+共 48 组、453 个方法和 18 个全局函数。下表列出登记的参数顺序和原生返回类型，部分尾参可省。supports 查目录，methods 查本机有无方法。是否生效还取决于资源、设备和调用时机。
+Windows 隔离世界已实测生命、主手、群系、空间绘图、视角恢复和本地实体等路径。其余条目按网易客户端文档登记，未逐项执行。请按对应版本核对参数类型。
+System 指客户端系统。Shape 直接用 line 等绘图函数的返回对象。FrameAni、ParticleControl/Trans/EntityBind 和 EngineEffectBindControl 组件要传本脚本创建的相应特效编号。
+仅能管理本脚本的本地资源。创建型调用有 48 个对象的额度，及时释放。短音不循环。操作自由模型用模型编号，单实体渲染修改限自建客户端实体。虚拟世界先创建再操作，最多 32 个模型。
+相机锁定最长 15 秒。多个方块不能同时占用同一设置。直接设置优先搭配恢复调用。滤镜已被占用时可能返回 false。暂停或结束后不要继续使用旧句柄。
+这里没有 Python 导入、任意系统调用、外部文件、剪贴板或通用服务端权限。客户端无法直接发物品、执行指令或作为结算依据。
+<b>【全局函数 · api】</b>
+GetDirFromRot(rot) -&gt; tuple(float,float,float)
+GetHostPlayerId() -&gt; str
+GetIntPos(pos) -&gt; tuple(int,int,int)
+GetLevelId() -&gt; str
+GetLocalPlayerId() -&gt; str
+GetLocalPosFromWorld(pos,entityId) -&gt; tuple(float,float,float)
+GetNavPath(pos,maxTrimNode,maxIteration,isSwimmer) -&gt; int/list(tuple(float,float,float))
+GetOriginAreaOffset(areaEnum) -&gt; tuple(float,float,float,float)
+GetPlatform() -&gt; int
+GetPlayerList() -&gt; list(str)
+GetRotFromDir(dir) -&gt; tuple(float,float)
+GetTouchPos() -&gt; tuple(float,float)
+GetWalkState() -&gt; WalkState
+GetWorldPosFromLocal(pos,entityId) -&gt; tuple(float,float,float)
+IsHideNameTag() -&gt; bool
+IsTouchWithMouse() -&gt; bool
+PlayHudHeartBlinkAnim() -&gt; None
+getEntitiesOrBlockFromRay(pos,rot,distance,isThrough,filterType) -&gt; list(dict)
+<b>【Action】</b>
+Action.GetAttackTarget() -&gt; str
+<b>【ActorMotion】</b>
+ActorMotion.GetInputVector() -&gt; tuple(float,float)
+ActorMotion.GetMotion() -&gt; tuple(float,float,float)
+ActorMotion.GetMousePosition() -&gt; tuple(float,float)
+<b>【ActorRender】</b>
+ActorRender.AddAnimationControllerToOneActor(entityId,animationControllerKey,animationControllerName) -&gt; bool
+ActorRender.AddAnimationToOneActor(entityId,animationKey,animationName) -&gt; bool
+ActorRender.AddGeometryToOneActor(entityId,geometryKey,geometryName) -&gt; bool
+ActorRender.AddParticleEffectToOneActor(entityId,effectKey,effectName) -&gt; bool
+ActorRender.AddRenderControllerToOneActor(entityId,renderControllerName,condition) -&gt; bool
+ActorRender.AddRenderMaterialToOneActor(entityId,materialKey,materialName) -&gt; bool
+ActorRender.AddScriptAnimateToOneActor(entityId,animateName,condition,autoReplace) -&gt; bool
+ActorRender.AddSoundEffectToOneActor(entityId,soundKey,soundName) -&gt; bool
+ActorRender.AddTextureToOneActor(entityId,textureKey,texturePath) -&gt; bool
+ActorRender.CopyPlayerGeometryToOneActor(fromPlayerId,fromGeometryKey,newGeometryKey) -&gt; bool
+ActorRender.CopyPlayerRenderMaterialToOneActor(fromPlayerId,fromMaterialKey,newMaterialKey) -&gt; bool
+ActorRender.CopyPlayerTextureToOneActor(fromPlayerId,fromTextureKey,newTextureKey) -&gt; bool
+ActorRender.GetActorBlockGeometryScale(geometryName) -&gt; tuple(float,float,float)
+ActorRender.GetActorRenderParams(entityId,paramTypeStr,getValue) -&gt; list(str)
+ActorRender.GetEntityExtraUniforms(uniformIndex) -&gt; tuple(float,float,float,float)
+ActorRender.GetEntityRenderDistance() -&gt; float
+ActorRender.GetEntityUIExtraUniforms(entityIdentifier,uniformIndex) -&gt; tuple(float,float,float,float)
+ActorRender.GetModelStyle() -&gt; str
+ActorRender.GetNotRenderAtAll() -&gt; bool
+ActorRender.GetQueryableBoneOrientation(boneName,isClientEntity) -&gt; list(tuple(float,float,float,float))
+ActorRender.RebuildRenderForOneActor() -&gt; bool
+ActorRender.RemoveAnimationControllerForOneActor(entityId,animationControllKey) -&gt; bool
+ActorRender.RemoveGeometryForOneActor(entityId,geometryKey) -&gt; bool
+ActorRender.RemoveRenderControllerForOneActor(entityId,renderControllerName) -&gt; bool
+ActorRender.RemoveTextureForOneActor(entityId,textureKey) -&gt; bool
+ActorRender.ResetRenderForOneActor() -&gt; bool
+<b>【Attr】</b>
+Attr.GetAttrMaxValue(type) -&gt; float
+Attr.GetAttrValue(attrType) -&gt; float
+Attr.isEntityInLava() -&gt; bool
+Attr.isEntityOnGround() -&gt; bool
+<b>【AuxValue】</b>
+AuxValue.GetAuxValue() -&gt; int
+<b>【Biome】</b>
+Biome.GetBiomeName(pos) -&gt; str
+<b>【BlockInfo】</b>
+BlockInfo.GetBlock(pos) -&gt; tuple(str,int)
+BlockInfo.GetBlockClip(pos) -&gt; dict
+BlockInfo.GetBlockEntityData(pos) -&gt; dict/None
+BlockInfo.GetBlockCollision(pos,getAll) -&gt; dict
+BlockInfo.GetBlockEntityExtraUniforms(pos,uniformIndex) -&gt; tuple(float,float,float,float)
+BlockInfo.GetBlockEntityMolangValue(pos,variableName) -&gt; float
+BlockInfo.GetBlockRenderDistance() -&gt; float
+BlockInfo.GetBlockTextures(blockName,face) -&gt; dict
+BlockInfo.GetDestroyTotalTime(blockName,itemName,miningArgs) -&gt; float
+BlockInfo.GetFrameEffectIdInBlockEntity(pos,frameKeyName) -&gt; int/None
+BlockInfo.GetParticleEffectIdInBlockEntity(pos,particleKeyName) -&gt; int/None
+BlockInfo.GetTextureAtlasUV(textureKey) -&gt; tuple(float,float,float,float)
+BlockInfo.GetTopBlockHeight(pos) -&gt; int/None
+BlockInfo.SpawnDestroyParticleEffect(name,aux,pos) -&gt; bool
+<b>【BlockTag】</b>
+BlockTag.LookupBlocksByBlockTag(blockTag) -&gt; list(dict)
+<b>【Camera】</b>
+Camera.AddCameraAroundEntityMotion(eID,angularVelocity,axis,lockDir,stopRad,radius) -&gt; int
+Camera.AddCameraAroundPointMotion(center,angularVelocity,axis,lockDir,stopRad) -&gt; int
+Camera.AddCameraTrackMotion(targetPos,duraTime,startPos,relativeCoord,isLoop,targetRot,startRot,useVelocityDir,ease) -&gt; int
+Camera.AddCameraVelocityMotion(velocity,accelerate,useVelocityDir) -&gt; int
+Camera.GetAspectRatio() -&gt; float
+Camera.GetCameraAnchor() -&gt; tuple(float,float,float)
+Camera.GetCameraMotions() -&gt; dict
+Camera.GetCameraOffset() -&gt; tuple(float,float,float)
+Camera.GetCameraPitchLimit() -&gt; tuple(float,float)
+Camera.GetCameraRotation() -&gt; tuple(float,float,float)
+Camera.GetChosen() -&gt; dict
+Camera.GetChosenEntity() -&gt; str
+Camera.GetForward() -&gt; tuple(float,float,float)
+Camera.GetFov() -&gt; float
+Camera.GetFpHeight() -&gt; float
+Camera.GetNearFarPlane() -&gt; tuple(float,float)
+Camera.GetPosition() -&gt; tuple(float,float,float)
+Camera.GetProjectionMatrix() -&gt; matrix4
+Camera.GetViewMatrix() -&gt; matrix4
+Camera.GetWorldRayFromScreenPoint(screenX,screenY) -&gt; dict
+Camera.IsModCameraLockPitch() -&gt; bool
+Camera.IsModCameraLockYaw() -&gt; bool
+Camera.LockCamera(lockPos,lockRot) -&gt; bool
+Camera.PickFacing() -&gt; dict
+Camera.RemoveCameraMotion(motionId) -&gt; bool
+Camera.SetCameraAnchor(offset) -&gt; bool
+Camera.SetCameraOffset(offset) -&gt; bool
+Camera.SetCameraPitchLimit(limit) -&gt; bool
+Camera.SetFov(fov) -&gt; bool
+Camera.StartCameraMotion(motionId) -&gt; bool
+Camera.StopCameraMotion(motionId) -&gt; bool
+Camera.UnLockCamera() -&gt; bool
+Camera.WorldToScreenPoint(x,y,z) -&gt; dict
+<b>【ChunkSource】</b>
+ChunkSource.GetChunkPosFromBlockPos(blockPos) -&gt; None/tuple(int,int)
+<b>【CollisionBox】</b>
+CollisionBox.GetSize() -&gt; tuple(float,float)
+<b>【CustomAudio】</b>
+CustomAudio.PlayCustomMusic(name,pos,volume,pitch,loop,entityId) -&gt; str
+CustomAudio.PlayCustomUIMusic(name,volume,pitch,loop) -&gt; str
+CustomAudio.StopCustomMusicById(musicId,fadeOutTime) -&gt; bool
+<b>【Dimension】</b>
+Dimension.GetLocalTime() -&gt; int
+<b>【Drawing】</b>
+Drawing.AddArrowShape(startPos,endPos,color,headSegmentsNum,arrowHeadLength,radius) -&gt; Shape
+Drawing.AddBoxShape(pos,scale,color) -&gt; Shape
+Drawing.AddCircleShape(pos,radius,color,plane,segmentsNum) -&gt; Shape
+Drawing.AddLineShape(startPos,endPos,color) -&gt; Shape
+Drawing.AddSphereShape(pos,radius,color,segmentsNum) -&gt; Shape
+Drawing.AddTextShape(pos,text,color) -&gt; Shape
+<b>【Effect】</b>
+Effect.GetAllEffects() -&gt; list(dict)/None
+Effect.HasEffect(effectName) -&gt; bool
+<b>【EngineEffectBindControl】</b>
+EngineEffectBindControl.Pause() -&gt; bool
+EngineEffectBindControl.Resume() -&gt; bool
+<b>【EngineType】</b>
+EngineType.GetEngineType() -&gt; int
+EngineType.GetEngineTypeStr() -&gt; str
+<b>【FishingLine】</b>
+FishingLine.GetFishingLineColor(itemName) -&gt; tuple(float,float,float)
+FishingLine.GetFishingLineMax(itemName) -&gt; float
+<b>【Fog】</b>
+Fog.GetFogColor() -&gt; tuple(float,float,float,float)
+Fog.GetFogLength() -&gt; tuple(float,float)
+Fog.GetUseFogColor() -&gt; bool
+Fog.GetUseFogLength() -&gt; bool
+Fog.ResetFogColor() -&gt; bool
+Fog.ResetFogLength() -&gt; bool
+Fog.SetFogColor(color) -&gt; bool
+Fog.SetFogLength(start,end) -&gt; bool
+<b>【FrameAniControl】</b>
+FrameAniControl.Pause() -&gt; bool
+FrameAniControl.Play() -&gt; bool
+FrameAniControl.SetDeepTest(deepTest) -&gt; bool
+FrameAniControl.SetFaceCamera(face) -&gt; bool
+FrameAniControl.SetFadeDistance(fadeDistance) -&gt; bool
+FrameAniControl.SetGlobal(isGlobal) -&gt; bool
+FrameAniControl.SetLayer(layer) -&gt; bool
+FrameAniControl.SetLoop(loop) -&gt; bool
+FrameAniControl.SetMixColor(color) -&gt; bool
+FrameAniControl.SetUsePointFiltering(use) -&gt; bool
+FrameAniControl.Stop() -&gt; bool
+<b>【FrameAniEntityBind】</b>
+FrameAniEntityBind.Bind(bindEntityId,offset,rot) -&gt; bool
+<b>【FrameAniTrans】</b>
+FrameAniTrans.GetPos() -&gt; tuple(float,float,float)
+FrameAniTrans.GetRot() -&gt; tuple(float,float,float)
+FrameAniTrans.GetScale() -&gt; tuple(float,float,float)
+FrameAniTrans.SetPos(pos) -&gt; bool
+FrameAniTrans.SetRot(rot) -&gt; bool
+FrameAniTrans.SetRotUseZXY(rot) -&gt; bool
+FrameAniTrans.SetScale(scale) -&gt; bool
+<b>【Game】</b>
+Game.CanSee(fromId,targetId,viewRange,onlySolid,angleX,angleY) -&gt; bool
+Game.GetAllPlayerScoreboardObjects() -&gt; list(dict)
+Game.GetAllScoreboardObjects() -&gt; list(dict)
+Game.GetArmorValue(playerId) -&gt; int
+Game.GetChinese(langStr) -&gt; str
+Game.GetCurrentAirSupply(entityId) -&gt; int
+Game.GetCurrentDimension() -&gt; int
+Game.GetEntitiesAround(entityId,radius,filters) -&gt; list(str)
+Game.GetEntitiesAroundByType(entityId,radius,entityType) -&gt; list(str)
+Game.GetEntitiesAroundForClientEntity(entityId,radius,filters) -&gt; list(str)
+Game.GetEntitiesInSquareArea(entityId,startPos,endPos) -&gt; list(str)
+Game.GetEntitiesInSquareAreaForClientEntity(startPos,endPos) -&gt; list(str)
+Game.GetFps() -&gt; float
+Game.GetMaxAirSupply(entityId) -&gt; int
+Game.GetPistonMaxInteractionCount() -&gt; int
+Game.GetPlayerCurLevelExp(playerId) -&gt; int
+Game.GetPlayerExp(playerId,isPercent) -&gt; float
+Game.GetPlayerGameType(playerId) -&gt; int
+Game.GetPlayerTotalExp(playerId) -&gt; int
+Game.GetRiderId(playerId) -&gt; str
+Game.GetScreenSize() -&gt; tuple(float,float)
+Game.GetScreenViewInfo() -&gt; tuple(float,float,float,float)
+Game.HasEntity(entityId) -&gt; int
+Game.IsEntityAlive(entityId) -&gt; bool
+Game.SetPopupNotice(message,subtitle) -&gt; bool
+Game.SetTipMessage(message) -&gt; bool
+<b>【Item】</b>
+Item.GetAllEnchantsInfo() -&gt; list(dict)
+Item.GetBindBoneForBindItem(entityId,itemModelId,isClientEntity) -&gt; str
+Item.GetBindItemOffset(entityId,itemModelId,isClientEntity) -&gt; tuple(float,float,float)
+Item.GetBindItemRotation(entityId,itemModelId,isClientEntity) -&gt; tuple(float,float,float)
+Item.GetBindItemScale(entityId,itemModelId,isClientEntity) -&gt; float
+Item.GetCarriedItem(getUserData) -&gt; dict
+Item.GetClientDropItemEntityIdList() -&gt; list(str)
+Item.GetIconInfo(itemDict) -&gt; tuple(float,float,float,float)
+Item.GetItemBasicInfo(itemName,auxValue,isEnchanted) -&gt; dict
+Item.GetItemEffectName(itemName,auxValue,userData) -&gt; str
+Item.GetItemFormattedHoverText(itemName,auxValue,showCategory,userData) -&gt; str
+Item.GetItemHoverName(itemName,auxValue,userData) -&gt; str
+Item.GetItemTags(itemName,auxValue) -&gt; list(str)
+Item.GetItemTexture(identifier) -&gt; str
+Item.GetOffhandItem(getUserData) -&gt; dict
+Item.GetPlayerAllItems(posType,getUserData) -&gt; list(dict)
+Item.GetPlayerFishHookEntity() -&gt; list(str)
+Item.GetPlayerFishItem(getUserData) -&gt; dict
+Item.GetPlayerItem(posType,slotPos,getUserData) -&gt; dict
+Item.GetSlotId() -&gt; int
+Item.LookupItemsByItemTag(itemTag) -&gt; list(dict)
+<b>【Model】</b>
+Model.BindItemToBone(modelId,boneName,bindSlot,offset,rotation,scale) -&gt; bool
+Model.CancelAllBoneMask(modelId,aniName) -&gt; bool
+Model.CreateFreeModel(modelName,dimensionId) -&gt; int
+Model.GetAllBindModelToEntity(boneName) -&gt; list(int)
+Model.GetAnimLength(aniName,modelId) -&gt; float
+Model.GetBonePositionFromMinecraftObject(boneName) -&gt; tuple(float,float,float)
+Model.GetBoneWorldPos(boneName,modelId) -&gt; tuple(float,float,float)
+Model.GetEntityBoneWorldPos(entityId,boneName) -&gt; tuple(float,float,float)
+Model.GetExtraUniformValue(modelId,uniformIndex) -&gt; tuple(float,float,float,float)
+Model.GetModelId() -&gt; int
+Model.GetModelMaterial(modelId,boneName) -&gt; list(str)
+Model.GetPlayingAnimList(modelId) -&gt; list(str)
+Model.GetTexture(modelId) -&gt; str
+Model.HideModel(modelId) -&gt; None
+Model.ModelPlayAni(modelId,aniName,isLoop,isBlended,layer) -&gt; bool
+Model.ModelStopAni(modelId,aniName) -&gt; bool
+Model.RemoveFreeModel(modelId) -&gt; bool
+Model.SetAnim1DControlParam(modelId,paramName,value) -&gt; bool
+Model.SetAnim1DMultiControlParam(modelId,paramName,animWeightDict) -&gt; bool
+Model.SetAnimLayer(modelId,aniName,layer) -&gt; bool
+Model.SetAnimationAllBoneMask(modelId,aniName,ignoreBonesList,enable,applyToChild) -&gt; bool
+Model.SetAnimationBoneMask(modelId,aniName,boneNamesList,enable,applyToChild) -&gt; bool
+Model.SetExtraUniformValue(modelId,uniformIndex,vec4data) -&gt; bool
+Model.SetFreeModelAniSpeed(modelId,aniName,speed) -&gt; bool
+Model.SetFreeModelBoundingBox(modelId,min,max) -&gt; bool
+Model.SetFreeModelDimensionId(modelId,dimensionId) -&gt; bool
+Model.SetFreeModelPos(modelId,x,y,z) -&gt; bool
+Model.SetFreeModelRot(modelId,x,y,z) -&gt; bool
+Model.SetFreeModelScale(modelId,x,y,z) -&gt; bool
+Model.SetModelMaterial(modelId,material,materialcpu,boneName) -&gt; bool
+Model.SetModelMultiPassMaterial(modelId,materialList,materialCpuList,boneName) -&gt; bool
+Model.SetModelPartVisible(modelId,boneName,visible) -&gt; bool
+Model.ShowModel(modelId) -&gt; None
+<b>【Name】</b>
+Name.GetName() -&gt; str
+Name.IsShowName() -&gt; bool
+<b>【Operation】</b>
+Operation.GetHoldTimeThresholdInMs() -&gt; int
+Operation.IsCanAttack() -&gt; bool
+Operation.IsCanChat() -&gt; bool
+Operation.IsCanDrag() -&gt; bool
+Operation.IsCanInair() -&gt; bool
+Operation.IsCanJump() -&gt; bool
+Operation.IsCanMove() -&gt; bool
+Operation.IsCanOpenInv() -&gt; bool
+Operation.IsCanPause() -&gt; bool
+Operation.IsCanPauseScreen() -&gt; bool
+Operation.IsCanPerspective() -&gt; bool
+Operation.IsCanScreenShot() -&gt; bool
+Operation.IsCanWalkMode() -&gt; bool
+<b>【ParticleControl】</b>
+ParticleControl.GetParticleEmissionRate() -&gt; tuple(float,float)
+ParticleControl.GetParticleMaxNum() -&gt; int
+ParticleControl.GetParticleMaxSize() -&gt; tuple(float,float)
+ParticleControl.GetParticleMinSize() -&gt; tuple(float,float)
+ParticleControl.GetParticleVolumeSize() -&gt; tuple(float,float,float)
+ParticleControl.Pause() -&gt; bool
+ParticleControl.Play() -&gt; bool
+ParticleControl.SetFadeDistance(fadeDistance) -&gt; bool
+ParticleControl.SetGlobal(enable) -&gt; bool
+ParticleControl.SetLayer(layer) -&gt; bool
+ParticleControl.SetParticleEmissionRate(minRate,maxRate) -&gt; bool
+ParticleControl.SetParticleMaxNum(num) -&gt; bool
+ParticleControl.SetParticleSize(minSize,maxSize) -&gt; bool
+ParticleControl.SetParticleVolumeSize(scale) -&gt; bool
+ParticleControl.SetRelative(relative) -&gt; bool
+ParticleControl.SetUsePointFiltering(enable) -&gt; bool
+ParticleControl.Stop() -&gt; bool
+<b>【ParticleEntityBind】</b>
+ParticleEntityBind.Bind(bindEntityId,offset,rot,correction,isClientEntity) -&gt; bool
+<b>【ParticleSystem】</b>
+ParticleSystem.BindEntity(par_id,entity_id,bone_name,offset,rotation) -&gt; bool
+ParticleSystem.BindModel(par_id,model_id,bone_name,offset,rotation) -&gt; bool
+ParticleSystem.Create(effect_name,offset,rotation) -&gt; int
+ParticleSystem.CreateBindEntityNew(effect_name,entity_id,bone_name,offset,rotation) -&gt; int
+ParticleSystem.EmitManually(par_id) -&gt; bool
+ParticleSystem.Exist(par_id) -&gt; bool
+ParticleSystem.GetActiveDuration(par_id) -&gt; float
+ParticleSystem.GetBindingID(par_id) -&gt; str
+ParticleSystem.GetBindingModelID(par_id) -&gt; int
+ParticleSystem.GetDuration(par_id) -&gt; float
+ParticleSystem.GetFacingMode(par_id) -&gt; str
+ParticleSystem.GetLoopAge(par_id) -&gt; float
+ParticleSystem.GetPos(par_id,is_local) -&gt; Tuple
+ParticleSystem.GetRot(par_id,is_local) -&gt; Tuple
+ParticleSystem.GetSleepDuration(par_id) -&gt; float
+ParticleSystem.GetTimeScale(par_id) -&gt; float
+ParticleSystem.GetVariable(par_id,variable_name) -&gt; float
+ParticleSystem.Hide(par_id) -&gt; bool
+ParticleSystem.IsHiding(par_id) -&gt; bool
+ParticleSystem.IsPausing(par_id) -&gt; bool
+ParticleSystem.Pause(par_id) -&gt; bool
+ParticleSystem.Play(par_id) -&gt; bool
+ParticleSystem.PlayAt(par_id,at_second) -&gt; bool
+ParticleSystem.Remove(par_id) -&gt; bool
+ParticleSystem.Replay(par_id) -&gt; bool
+ParticleSystem.Resume(par_id) -&gt; bool
+ParticleSystem.SetPos(par_id,pos) -&gt; bool
+ParticleSystem.SetRelative(par_id,is_relative) -&gt; bool
+ParticleSystem.SetRot(par_id,rot) -&gt; bool
+ParticleSystem.SetRotUseZXY(par_id,rot) -&gt; bool
+ParticleSystem.SetTimeScale(par_id,scale) -&gt; bool
+ParticleSystem.SetVariable(par_id,variable_name,value) -&gt; bool
+ParticleSystem.Show(par_id) -&gt; bool
+ParticleSystem.Stop(par_id) -&gt; bool
+ParticleSystem.Unbind(par_id,keep_position,keep_rotation) -&gt; bool
+<b>【ParticleTrans】</b>
+ParticleTrans.GetPos() -&gt; tuple(float,float,float)
+ParticleTrans.GetRot() -&gt; tuple(float,float,float)
+ParticleTrans.SetPos(pos) -&gt; bool
+ParticleTrans.SetRotUseZXY(rot) -&gt; bool
+<b>【Physx】</b>
+Physx.GetAngularVelocity() -&gt; tuple(float,float,float)
+Physx.GetLinearVelocity() -&gt; tuple(float,float,float)
+Physx.GetQuaternion() -&gt; tuple(float,float,float,float)
+Physx.GetShapeCount() -&gt; int
+Physx.GetShapeInfo(shapeIndex) -&gt; dict
+Physx.Raycast(origin,dir,maxDist,maxHits) -&gt; list(dict)
+<b>【Player】</b>
+Player.GetPickCenterOffset() -&gt; tuple(float,float,float)
+Player.GetPickRange() -&gt; float
+Player.GetPlayerDestroyTotalTime(blockName) -&gt; float
+Player.GetPlayerHunger() -&gt; float
+Player.GetPlayerIsFishing() -&gt; bool
+Player.IsInScaffolding() -&gt; bool
+Player.IsOnLadder() -&gt; bool
+Player.isGliding() -&gt; bool
+Player.isInWater() -&gt; bool
+Player.isMoving() -&gt; bool
+Player.isRiding() -&gt; bool
+Player.isSneaking() -&gt; bool
+Player.isSprinting() -&gt; bool
+Player.isSwimming() -&gt; bool
+<b>【PlayerView】</b>
+PlayerView.GetPerspective() -&gt; int
+PlayerView.SetPerspective(persp) -&gt; bool
+<b>【Pos】</b>
+Pos.GetFootPos() -&gt; tuple(float,float,float)
+Pos.GetPos() -&gt; tuple(float,float,float)
+Pos.SetPosForClientEntity(pos) -&gt; bool
+<b>【PostProcess】</b>
+PostProcess.CheckColorAdjustmentEnabled() -&gt; bool
+PostProcess.CheckDepthOfFieldEnabled() -&gt; bool
+PostProcess.CheckEnabledByName(name) -&gt; bool
+PostProcess.CheckGaussianBlurEnabled() -&gt; bool
+PostProcess.CheckLensStainEnabled() -&gt; bool
+PostProcess.CheckVignetteEnabled() -&gt; bool
+PostProcess.GetParameter(postName,paramName) -&gt; any
+PostProcess.GetPostProcessOrder() -&gt; list(str)
+PostProcess.SetColorAdjustmentBrightness(brightness) -&gt; bool
+PostProcess.SetColorAdjustmentContrast(contrast) -&gt; bool
+PostProcess.SetColorAdjustmentSaturation(saturation) -&gt; bool
+PostProcess.SetColorAdjustmentTint(intensity,color) -&gt; bool
+PostProcess.SetDepthOfFieldBlurRadius(radius) -&gt; bool
+PostProcess.SetDepthOfFieldFarBlurScale(scale) -&gt; bool
+PostProcess.SetDepthOfFieldFocusDistance(distance) -&gt; bool
+PostProcess.SetDepthOfFieldNearBlurScale(scale) -&gt; bool
+PostProcess.SetDepthOfFieldUseCenterFocus(enable) -&gt; bool
+PostProcess.SetEnableColorAdjustment(enable) -&gt; bool
+PostProcess.SetEnableDepthOfField(enable) -&gt; bool
+PostProcess.SetEnableGaussianBlur(enable) -&gt; bool
+PostProcess.SetEnableLensStain(enable) -&gt; bool
+PostProcess.SetEnableVignette(enable) -&gt; bool
+PostProcess.SetGaussianBlurRadius(radius) -&gt; bool
+PostProcess.SetLensStainColor(intensity,color) -&gt; bool
+PostProcess.SetLensStainIntensity(intensity) -&gt; bool
+PostProcess.SetLensStainTexture(texturePath) -&gt; bool
+PostProcess.SetVignetteCenter(center) -&gt; bool
+PostProcess.SetVignetteRGB(color) -&gt; bool
+PostProcess.SetVignetteRadius(radius) -&gt; bool
+PostProcess.SetVignetteSmoothness(radius) -&gt; bool
+<b>【QueryVariable】</b>
+QueryVariable.EvalMolangExpression(expression) -&gt; dict
+QueryVariable.Get(variableName) -&gt; float
+QueryVariable.GetMolangValue(molangName) -&gt; float/long
+QueryVariable.GetStringHash64(key) -&gt; long
+<b>【Recipe】</b>
+Recipe.GetRecipeByRecipeId(recipeId,tag) -&gt; dict
+Recipe.GetRecipesByInput(inputIdentifier,tag,aux,maxResultNum) -&gt; list(dict)
+Recipe.GetRecipesByResult(resultIdentifier,tag,aux,maxResultNum) -&gt; list(dict)
+<b>【Ride】</b>
+Ride.GetEntityRider() -&gt; str
+<b>【Rot】</b>
+Rot.GetBodyRot() -&gt; float
+Rot.GetRot() -&gt; tuple(float,float)
+Rot.SetRotForClientEntity(rot) -&gt; bool
+<b>【Shape】</b>
+Shape.GetBoxScale() -&gt; tuple(float,float,float)
+Shape.GetColor() -&gt; tuple(float,float,float)
+Shape.GetEndPos() -&gt; tuple(float,float,float)
+Shape.GetLength() -&gt; float
+Shape.GetPos() -&gt; tuple(float,float,float)
+Shape.GetPriority() -&gt; int
+Shape.GetRadius() -&gt; float
+Shape.GetSegments() -&gt; int
+Shape.GetText() -&gt; str
+Shape.GetType() -&gt; ShapeType
+Shape.GetVisible() -&gt; bool
+Shape.Remove() -&gt; bool
+Shape.SetBoxScale(scale) -&gt; bool
+Shape.SetColor(color) -&gt; bool
+Shape.SetEndPos(endPos) -&gt; bool
+Shape.SetLength(length) -&gt; bool
+Shape.SetPos(pos) -&gt; bool
+Shape.SetPriority(priority) -&gt; bool
+Shape.SetRadius(radius) -&gt; bool
+Shape.SetSegments(segments) -&gt; bool
+Shape.SetText(text) -&gt; bool
+Shape.SetVisible(visible) -&gt; bool
+<b>【SkyRender】</b>
+SkyRender.GetAmbientBrightness() -&gt; float
+SkyRender.GetMoonRot() -&gt; tuple(float,float,float)
+SkyRender.GetSkyColor() -&gt; tuple(float,float,float,float)
+SkyRender.GetSkyTextures() -&gt; list(str)/None
+SkyRender.GetStarBrightness() -&gt; float
+SkyRender.GetSunRot() -&gt; tuple(float,float,float)
+SkyRender.GetUseAmbientBrightness() -&gt; bool
+SkyRender.GetUseMoonRot() -&gt; bool
+SkyRender.GetUseSkyColor() -&gt; bool
+SkyRender.GetUseStarBrightness() -&gt; bool
+SkyRender.GetUseSunRot() -&gt; bool
+SkyRender.ResetAmbientBrightness() -&gt; bool
+SkyRender.ResetMoonRot() -&gt; bool
+SkyRender.ResetSkyColor() -&gt; bool
+SkyRender.ResetStarBrightness() -&gt; bool
+SkyRender.ResetSunRot() -&gt; bool
+SkyRender.SetAmbientBrightness(brightness) -&gt; bool
+SkyRender.SetMoonRot(rot) -&gt; bool
+SkyRender.SetSkyColor(color) -&gt; bool
+SkyRender.SetStarBrightness(brightness) -&gt; bool
+SkyRender.SetSunRot(rot) -&gt; bool
+<b>【System】</b>
+System.CreateClientEntityByTypeStr(engineTypeStr,pos,rot) -&gt; str/None
+System.CreateEngineEffectBind(path,bindEntity,aniName) -&gt; int/None
+System.CreateEngineParticle(path,pos) -&gt; int/None
+System.CreateEngineSfx(path,pos,rot,scale) -&gt; int/None
+System.CreateEngineSfxFromEditor(path,pos,rot,scale) -&gt; int/None
+System.DestroyClientEntity(entityId) -&gt; None
+System.DestroyEntity(entityId) -&gt; bool
+<b>【Tame】</b>
+Tame.GetOwnerId() -&gt; str
+<b>【TextBoard】</b>
+TextBoard.CreateTextBoardInWorld(text,textColor,boardColor,faceCamera) -&gt; int
+TextBoard.RemoveTextBoard(boardId) -&gt; bool
+TextBoard.SetBoardBackgroundColor(boardId,backgroundColor) -&gt; bool
+TextBoard.SetBoardBindEntity(boardId,bindEntityId,offset,rot) -&gt; bool
+TextBoard.SetBoardDepthTest(boardId,depthTest) -&gt; bool
+TextBoard.SetBoardFaceCamera(boardId,faceCamera) -&gt; bool
+TextBoard.SetBoardPos(boardId,pos) -&gt; bool
+TextBoard.SetBoardRot(boardId,rot) -&gt; bool
+TextBoard.SetBoardScale(boardId,scale) -&gt; bool
+TextBoard.SetBoardTextColor(boardId,textColor) -&gt; bool
+TextBoard.SetText(boardId,text) -&gt; bool
+<b>【TextNotifyClient】</b>
+TextNotifyClient.SetLeftCornerNotify(textMsg) -&gt; bool
+<b>【Time】</b>
+Time.GetTime() -&gt; int
+<b>【VirtualWorld】</b>
+VirtualWorld.CameraGetClickModel() -&gt; int
+VirtualWorld.CameraGetFov() -&gt; float
+VirtualWorld.CameraGetPos() -&gt; tuple(float,float,float)
+VirtualWorld.CameraGetZoom() -&gt; float
+VirtualWorld.CameraLookAt(targetPos,upVector) -&gt; bool
+VirtualWorld.CameraMoveTo(pos,targetPos,upVector,zoom,time,ease) -&gt; bool
+VirtualWorld.CameraSetFov(fov) -&gt; bool
+VirtualWorld.CameraSetPos(pos) -&gt; bool
+VirtualWorld.CameraSetZoom(zoom) -&gt; bool
+VirtualWorld.CameraStopActions() -&gt; bool
+VirtualWorld.ModelCancelAllBoneMask(objId,animationName) -&gt; bool
+VirtualWorld.ModelCreateMinecraftObject(identifier) -&gt; int
+VirtualWorld.ModelCreateObject(modelName,animationName) -&gt; int
+VirtualWorld.ModelGetPos(objId) -&gt; tuple(float,float,float)
+VirtualWorld.ModelGetRot(objId) -&gt; tuple(float,float,float)
+VirtualWorld.ModelIsVisible(objId) -&gt; bool
+VirtualWorld.ModelMoveTo(objId,pos,time,ease) -&gt; bool
+VirtualWorld.ModelPlayAnimation(objId,animationName,loop,isBlended,layer) -&gt; bool
+VirtualWorld.ModelRegisterAnim1DControlParam(objId,leftAniName,rightAniName,paramName) -&gt; bool
+VirtualWorld.ModelRemove(objId) -&gt; bool
+VirtualWorld.ModelRotate(objId,degreeAngle,axis) -&gt; bool
+VirtualWorld.ModelRotateTo(objId,rot,time,ease) -&gt; bool
+VirtualWorld.ModelSetAnim1DControlParam(objId,paramName,value) -&gt; bool
+VirtualWorld.ModelSetAnimAllBoneMask(objId,animationName,ignoreBonesList,enable,applyToChild) -&gt; bool
+VirtualWorld.ModelSetAnimBoneMask(objId,animationName,boneNamesList,enable,applyToChild) -&gt; bool
+VirtualWorld.ModelSetAnimLayer(objId,animationName,layer) -&gt; bool
+VirtualWorld.ModelSetBoxCollider(objId,lengths,offset) -&gt; bool
+VirtualWorld.ModelSetPos(objId,pos) -&gt; bool
+VirtualWorld.ModelSetRot(objId,rot) -&gt; bool
+VirtualWorld.ModelSetScale(objId,scales) -&gt; bool
+VirtualWorld.ModelSetVisible(objId,isVisible) -&gt; bool
+VirtualWorld.ModelStopActions(objId) -&gt; bool
+VirtualWorld.ModelStopAnimation(objId,animationName) -&gt; bool
+VirtualWorld.ModelUpdateAnimationMolangVariable(objId,molangDict) -&gt; bool
+VirtualWorld.VirtualWorldCreate() -&gt; bool
+VirtualWorld.VirtualWorldDestroy() -&gt; bool
+VirtualWorld.VirtualWorldSetCollidersVisible(isVisible) -&gt; bool
+VirtualWorld.VirtualWorldSetSkyBgColor(color) -&gt; bool
+VirtualWorld.VirtualWorldSetSkyTexture(texturePath,mode) -&gt; bool
+VirtualWorld.VirtualWorldToggleVisibility(isVisible) -&gt; bool</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>
