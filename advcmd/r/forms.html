@@ -21,8 +21,8 @@ pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
 pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
 @media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
 </style></head><body>
-<header><i aria-hidden="true"></i>终极造物主方块<small>44dd4b49</small></header>
-<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=9f9a18f9">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=b18c4758">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<header><i aria-hidden="true"></i>终极造物主方块<small>3b84213a</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=389e758f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=639ed566">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=bfd4caff">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=ed89e626">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
 <section><h1>自定义 UI</h1><p>交互面板、滚动菜单、输入框、按钮、常驻 HUD 与采集单完整脚本</p>
 <div class="tools"><button data-copy="snippet">复制采集单脚本</button><pre id="snippet" hidden>on start {
     listen("ServerItemUseOnEvent", "open_list");
@@ -150,6 +150,7 @@ ui_bar(id,当前,目标,矩形[,选项])  横向进度条
 ui_bounds(id)  读实际画布矩形，绘制前返回 null
 ui_button(id,文本,矩形,回调名[,选项])  松手执行 int fn(str id)
 ui_close([区域])  关闭本方块的 panel 或 hud，默认 panel
+ui_control(id[,子路径])  取得自己的控件或下级控件引用
 ui_get(id[,字段])  读属性或单个字段，找不到返回 null。输入框的 text 读取实值
 ui_group(id,矩形[,选项])  创建可裁剪的控件组，子控件用 parent 指向它
 ui_hud(矩形[,锚点])  创建个人常驻显示，默认 top_left，跟随隐藏 HUD。仅展示
@@ -159,12 +160,17 @@ ui_input(id,初始文本,矩形[,选项])  单行输入，使用 limit 限制长
 ui_item(id,物品标识符,矩形[,选项])  显示游戏物品图标
 ui_label(id,文本,矩形[,选项])  创建文字，可指定颜色、字号和对齐
 ui_menu(标题,选项列表,回调名)  一次创建最多 15 项的滚动菜单，回调收到从 0 起算的字符串编号
+ui_on(id,事件,函数名)  绑定本地交互，回调 int fn(table e)，空函数名解除
 ui_open(标题,内容宽,内容高)  打开交互面板。已有其他界面或空间不足返回 false
+ui_ready(函数名[,区域])  控件建好后执行一次无参函数，默认当前区域
 ui_rect(id,RGB,矩形[,选项])  纯色背景或分隔线
 ui_remove(id)  移除控件及其子项
+ui_screen([区域])  取得自己的 panel 或 hud 画布引用，默认 panel
 ui_scroll(id,矩形,内容高度[,选项])  纵向滚动区。子项用 parent 指向它，预留右侧 10 单位给滑轨
 ui_set(id,属性表)  局部更新，如 ui_set("score",{text:"12"})
 ui_show(id,可见)  显示或隐藏，组内控件一起生效
+ui_slider(id,初值,矩形[,选项])  0 到 1 的滑杆，使用 value 读写
+ui_template(id,模板名,矩形[,选项])  用已装入的 UI 资源模板创建控件，模板名写 namespace.control
 ui_text(id[,文本])  省略文本时读取，传入时修改文字
 ui_toggle(id,标题,矩形,初值,回调名[,选项])  开关，点击后读 value
 ui_use(区域)  新控件放入 panel 或 hud，不改变已有控件

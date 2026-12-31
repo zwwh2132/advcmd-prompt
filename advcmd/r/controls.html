@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原生控件 · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>2189cae3</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=389e758f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=639ed566">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=bfd4caff">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=ed89e626">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>原生控件</h1><p>原生引用、模板、回调、滑杆和个人生命条完整脚本</p>
+<div class="tools"><button data-copy="snippet">复制生命条脚本</button><pre id="snippet" hidden>on start {
+    listen("ServerItemUseOnEvent", "use_stick");
+}
+
+int use_stick(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p);
+    return 1;
+}
+
+// @client
+var ratio = 0.6;
+var green = [0.27, 0.84, 0.64];
+
+on run {
+    if (!ui_open("个人生命条", 244, 136)) { return; }
+    ui_rect("bg", [0.15, 0.21, 0.27], [0,0,244,48], {layer:0});
+    ui_label("hp", "", [10,4,224,18]);
+    ui_bar("sample", 0, 1, [10,29,176,7], {color:green});
+    ui_label("caption", "宽度", [0,54,60,18]);
+    ui_label("size", "", [104,54,140,18], {align:"right",color:green});
+    ui_slider("scale", ratio, [5,77,234,16]);
+    ui_on("scale","change","resize");
+    ui_button("hide","隐藏生命条",[0,108,96,28],"hide",{color:[0.23,0.30,0.37]});
+    ui_template("pin","advcmd_forms.action",[104,108,140,28]);
+    ui_ready("bind");
+    preview(ratio);
+}
+
+int bind() {
+    var btn = call(ui_control("pin"),"asButton");
+    var text = call(ui_control("pin","val"),"asLabel");
+    call(text,"SetText",["显示在右上角"]);
+    var face = call(ui_control("pin","default"),"asImage");
+    call(face,"SetSpriteColor",[[0.14,0.46,0.40]]);
+    call(btn,"SetButtonTouchUpCallback",["pin"]);
+    return 1;
+}
+
+int width(float value) {
+    return 88 + round(136 * value);
+}
+
+int preview(float value) {
+    ui_text("size", width(value) + " 单位");
+    ui_text("hp", "生命 " + round(health()) + " / " + round(max_health()));
+    ui_set("sample",{rect:[10,29,width(value),7],value:health(),total:max(1,max_health())});
+    return 1;
+}
+
+int resize(table e) {
+    return preview(e.value);
+}
+
+int pin(table e) {
+    ratio = ui_get("scale","value");
+    var w = width(ratio);
+    ui_close("hud");
+    if (!ui_hud([-8,34,w+16,32],"top_right")) { tip("请缩短生命条再试"); return 0; }
+    ui_rect("base",[0.1,0.14,0.19],[0,0,w+16,32],{layer:0});
+    ui_label("life","",[8,3,w,16]);
+    ui_bar("fill",0,1,[8,21,w,5],{color:green});
+    refresh();
+    ui_close();
+    return 1;
+}
+
+int hide(str id) {
+    ui_close("hud");
+    ui_close();
+    return 1;
+}
+
+int refresh() {
+    var hp = health();
+    var cap = max(1,max_health());
+    ui_text("life","生命 " + round(hp) + " / " + round(cap));
+    ui_set("fill",{value:hp,total:cap});
+    return 1;
+}
+
+on tick(10) {
+    if (ui_alive("hud")) { refresh(); }
+}</pre><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec"><b>【先试个人生命条】</b>
+示例模板 → 个人生命条 → 填入 → 保持运行 → 保存。拿木棍点附近地面，拖动滑杆调宽度，点「显示在右上角」。再次用木棍点地面可以修改或隐藏。
+<b>【等到控件可用】</b>
+ui_open 打开交互面板，ui_hud 创建展示层。先声明控件，再 ui_ready("bind")。bind 为无参函数，在本次绘制完成后调用一次。未绘制时 ui_control 和 ui_screen 可能返回 null。
+ui_control("id") 取外框。ui_control("id","val") 取文字子项。子路径从控件向下。ui_label、ui_button、ui_toggle 的文字位于 val。用 asLabel、asButton 等转换，再通过 call 调用原生方法。
+var txt = call(ui_control("title","val"),"asLabel");
+if (txt != null &amp;&amp; supports(txt,"SetTextColor")) { call(txt,"SetTextColor",[[0.3,1,0.8]]); }
+ui_template("go","advcmd_forms.action",[0,0,100,24]) 使用现有按钮模板。可用资源包已注册的 namespace.control 定义。请先验证模板存在且不依赖外部数据绑定。不要传 JSON 或文件路径。
+<b>【画布和控件】</b>
+ui_screen() 返回交互面板，ui_screen("hud") 返回本脚本的 HUD。引用不可跨端传递。关闭、删除或暂停后旧引用失效，同名重建须重新获取。
+var root=ui_screen(); var label=call(root,"GetBaseUIControl",["title/val"]);
+var btn=call(root,"CreateChildControl",["advcmd_forms.action","btn",null,true]);
+call(btn,"SetSize",[[100,24]]); call(btn,"SetPosition",[[0,10]]);
+创建时第三参传 null、控件组或滚动区的引用。控件名在当前脚本内唯一。GetChildrenName 传父组 id 或空文本，GetAllChildrenPath 查看当前区域的原生路径。路径类操作用脚本 id 和相对子路径。
+call(root,"Clone",[ui_control("title"),null,"other"]) 复制基础控件的声明属性。RemoveChildControl 传控件根引用。SetScreenVisible 控制本区域的内容。SetRemove 关闭本区域。禁止访问编辑器、其他方块和原生菜单的节点。
+<b>【交互】</b>
+ui_on("id","click","tap") 的回调为 int tap(table e)。e.id 为控件名，e.event 为事件，e.x、e.y、e.touch 来自指针，e.value 为变化值。传空函数名可解除。按钮可用 down、move、cancel、click、enter、leave。悬停需要鼠标指针。
+按钮的 SetButtonTouchUpCallback 等方法接受脚本函数名，走相同分发。click 在有效松手后执行，覆盖 ui_button 的默认回调。开关点击时先更新 value。不要在 down 结算购买。
+ui_slider("vol",0.5,[0,0,160,16]) 创建滑杆。输入框、滑杆和滚动区可用 change 监听文字、0 到 1 的数值和 0 到 100 的百分比。只检测已订阅控件的变化。其他原生 Python 回调需要专门适配。
+<b>【显示本地玩家模型】</b>
+准备阶段 ui_template("portrait","advcmd_forms.portrait",[0,0,100,90]);
+绘制完成后 var doll=call(ui_control("portrait"),"asNeteasePaperDoll");
+if (doll != null &amp;&amp; supports(doll,"RenderEntity")) { call(doll,"RenderEntity",[{entity_id:me(),scale:0.5,render_depth:-50,init_rot_y:60}]); }
+<b>【按控件查方法】</b>
+以下名称来自网易 SDK 文档，控件类型、运行版本和脚本适配决定实际可用性。先用 methods 和 supports 验证。面板模板必须由资源包提供。
+BaseUIControl  GetAnchorFrom GetAnchorTo GetChildByName GetChildByPath GetClipOffset GetClipsChildren GetFullPosition GetFullSize GetGlobalPosition GetMaxSize GetMinSize GetPath GetPosition GetPropertyBag GetSize GetVisible IsAnimEndCallbackRegistered PauseAnimation PlayAnimation RemoveAnimEndCallback RemoveAnimation SetAlpha SetAnchorFrom SetAnchorTo SetAnimEndCallback SetAnimation SetClipOffset SetClipsChildren SetFullPosition SetFullSize SetLayer SetMaxSize SetMinSize SetPosition SetPropertyBag SetSize SetTouchEnable SetVisible StopAnimation asButton asGrid asImage asInputPanel asItemRenderer asLabel asMiniMap asNeteaseComboBox asNeteasePaperDoll asProgressBar asScrollView asSelectionWheel asSlider asStackPanel asSwitchToggle asTextEditBox resetAnimation
+ButtonUIControl  AddHoverEventParams AddTouchEventParams SetButtonHoverInCallback SetButtonHoverOutCallback SetButtonScreenExitCallback SetButtonTouchCancelCallback SetButtonTouchDownCallback SetButtonTouchMoveCallback SetButtonTouchMoveInCallback SetButtonTouchMoveOutCallback SetButtonTouchUpCallback
+GridUIControl  GetGridItem SetGridDimension
+ImageUIControl  GetClipDirection GetGlobalRotateAngle GetGlobalRotatePoint GetRotateAngle GetRotatePivot GetRotateRect Rotate RotateAround SetClipDirection SetImageAdaptionType SetRotatePivot SetSprite SetSpriteClipRatio SetSpriteColor SetSpriteGray SetSpritePlatformFrame SetSpritePlatformHead SetSpriteUV SetSpriteUVSize
+InputPanelUIControl  GetIsModal GetIsSwallow GetOffsetDelta SetIsModal SetIsSwallow SetOffsetDelta
+ItemRendererUIControl  GetUiItem SetUiItem
+LabelUIControl  DisableTextShadow EnableTextShadow GetText GetTextAlignment GetTextColor GetTextLinePadding IsTextShadowEnabled SetText SetTextAlignment SetTextColor SetTextFontSize SetTextLinePadding
+MiniMapUIControl  AddEntityMarker AddEntityTextMarker AddStaticMarker AddStaticTextMarker RemoveEntityMarker RemoveEntityTextMarker RemoveStaticMarker RemoveStaticTextMarker RepaintMiniMap SetHighestY ZoomIn ZoomOut ZoomReset
+NeteaseComboBoxUIControl  AddOption ClearOptions ClearSelection GetOptionCount GetOptionIndexByShowName GetOptionShowNameByIndex GetSelectOptionIndex GetSelectOptionShowName RegisterCloseComboBoxCallback RegisterOpenComboBoxCallback RegisterSelectItemCallback RemoveOptionByIndex RemoveOptionByShowName SetSelectOptionByIndex SetSelectOptionByShowName
+NeteasePaperDollUIControl  GetModelId RenderBlockGeometryModel RenderEntity RenderSkeletonModel
+ProgressBarUIControl  SetValue
+ScrollViewUIControl  GetScrollViewContentControl GetScrollViewContentPath GetScrollViewPercentValue GetScrollViewPos SetScrollViewPercentValue SetScrollViewPos
+SelectionWheelUIControl  GetCurrentSliceIndex GetSliceCount SetCurrentSliceIndex SetHoverCallback SetTouchUpCallback
+SliderUIControl  GetSliderValue SetSliderValue
+StackPanelUIControl  GetOrientation SetOrientation
+SwitchToggleUIControl  GetToggleState SetToggleState
+TextEditBoxUIControl  GetEditText SetEditText SetEditTextMaxLength
+<b>【完整脚本】</b>
+on start {
+    listen("ServerItemUseOnEvent", "use_stick");
+}
+
+int use_stick(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p);
+    return 1;
+}
+
+// @client
+var ratio = 0.6;
+var green = [0.27, 0.84, 0.64];
+
+on run {
+    if (!ui_open("个人生命条", 244, 136)) { return; }
+    ui_rect("bg", [0.15, 0.21, 0.27], [0,0,244,48], {layer:0});
+    ui_label("hp", "", [10,4,224,18]);
+    ui_bar("sample", 0, 1, [10,29,176,7], {color:green});
+    ui_label("caption", "宽度", [0,54,60,18]);
+    ui_label("size", "", [104,54,140,18], {align:"right",color:green});
+    ui_slider("scale", ratio, [5,77,234,16]);
+    ui_on("scale","change","resize");
+    ui_button("hide","隐藏生命条",[0,108,96,28],"hide",{color:[0.23,0.30,0.37]});
+    ui_template("pin","advcmd_forms.action",[104,108,140,28]);
+    ui_ready("bind");
+    preview(ratio);
+}
+
+int bind() {
+    var btn = call(ui_control("pin"),"asButton");
+    var text = call(ui_control("pin","val"),"asLabel");
+    call(text,"SetText",["显示在右上角"]);
+    var face = call(ui_control("pin","default"),"asImage");
+    call(face,"SetSpriteColor",[[0.14,0.46,0.40]]);
+    call(btn,"SetButtonTouchUpCallback",["pin"]);
+    return 1;
+}
+
+int width(float value) {
+    return 88 + round(136 * value);
+}
+
+int preview(float value) {
+    ui_text("size", width(value) + " 单位");
+    ui_text("hp", "生命 " + round(health()) + " / " + round(max_health()));
+    ui_set("sample",{rect:[10,29,width(value),7],value:health(),total:max(1,max_health())});
+    return 1;
+}
+
+int resize(table e) {
+    return preview(e.value);
+}
+
+int pin(table e) {
+    ratio = ui_get("scale","value");
+    var w = width(ratio);
+    ui_close("hud");
+    if (!ui_hud([-8,34,w+16,32],"top_right")) { tip("请缩短生命条再试"); return 0; }
+    ui_rect("base",[0.1,0.14,0.19],[0,0,w+16,32],{layer:0});
+    ui_label("life","",[8,3,w,16]);
+    ui_bar("fill",0,1,[8,21,w,5],{color:green});
+    refresh();
+    ui_close();
+    return 1;
+}
+
+int hide(str id) {
+    ui_close("hud");
+    ui_close();
+    return 1;
+}
+
+int refresh() {
+    var hp = health();
+    var cap = max(1,max_health());
+    ui_text("life","生命 " + round(hp) + " / " + round(cap));
+    ui_set("fill",{value:hp,total:cap});
+    return 1;
+}
+
+on tick(10) {
+    if (ui_alive("hud")) { refresh(); }
+}</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>

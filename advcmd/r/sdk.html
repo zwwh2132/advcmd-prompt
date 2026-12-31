@@ -21,8 +21,8 @@ pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
 pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
 @media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
 </style></head><body>
-<header><i aria-hidden="true"></i>终极造物主方块<small>4e295ceb</small></header>
-<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=9f9a18f9">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=b18c4758">常用函数</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<header><i aria-hidden="true"></i>终极造物主方块<small>bfd4caff</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=389e758f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=639ed566">常用函数</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=bfd4caff">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=ed89e626">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
 <section><h1>原生方法</h1><p>组件、参数顺序、返回值、全局函数</p>
 <div class="tools"><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
 <output aria-live="polite" id="status"></output>
@@ -30,15 +30,25 @@ pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614
 var cam = comp(0,"Camera");
 if (index_of(methods(cam),"GetFov") &gt;= 0) { log(call(cam,"GetFov")); }
 同一调用的简写 native("Camera","GetFov")。实体示例 native("Attr","GetAttrValue",[enum("AttrType.HEALTH")],me())。
-世界组件用 0 或 null，实体组件用 me() 或实体 id。方法名区分大小写。组件名忽略大小写与下划线。旧名 block 指 BlockInfo，BlockTag 对应 CreateBlock。
+世界组件用 0 或 null，实体组件用 me() 或实体 id。方法名区分大小写。优先照抄 SDK 的组件名，去掉 Create。读方块用 BlockInfo，调色板与标签用 Block。
 api("GetDirFromRot",[[0,90]]) 调全局函数。坐标、颜色、旋转写成列表。空返回用 null 判断，原生元组可用下标读。
 <b>【范围】</b>
-共 48 组、453 个方法和 18 个全局函数。下表列出登记的参数顺序和原生返回类型，部分尾参可省。supports 查目录，methods 查本机有无方法。是否生效还取决于资源、设备和调用时机。
+<b>【动态查找】</b>
+comp(me(),"ModAttr") 对应 CreateModAttr。组件名支持原名和下划线形式。传错目标可能得到空值，先核对是玩家、世界、特效还是其他实体。
+可调用对象不限于下面的表。components() 枚举工厂，apis() 列出全局函数，methods(obj) 枚举对象方法。部分原生方法无法枚举，知道确切名字时用 supports(obj,"方法名")。有些方法还需要特定资源、权限或调用时机。
+var cam = comp(0,"Camera");
+if (supports(cam,"GetCameraRot")) { log(call(cam,"GetCameraRot")); }
+if (supports("api","GetGuiScale")) { log(api("GetGuiScale")); }
+var system = sys("AdvCmdMod","AdvCmdClient");
+if (system != null &amp;&amp; supports(system,"GetLevelId")) { log(call(system,"GetLevelId")); }
+可用 sys(命名空间,系统名) 获取已注册的客户端系统，传入公开的模组方法名。系统必须已加载，其他作品若未声明接口契约不要猜参数。系统内部事件、消息发送和方块编辑流程不直接开放。
+<b>【常用签名】</b>
+下表收录 48 组、453 个方法和 18 个全局函数的参数和返回类型。其余按运行时能力发现，部分尾参可省。
 Windows 隔离世界已实测生命、主手、群系、空间绘图、视角恢复和本地实体等路径。其余条目按网易客户端文档登记，未逐项执行。请按对应版本核对参数类型。
 System 指客户端系统。Shape 直接用 line 等绘图函数的返回对象。FrameAni、ParticleControl/Trans/EntityBind 和 EngineEffectBindControl 组件要传本脚本创建的相应特效编号。
-仅能管理本脚本的本地资源。创建型调用有 48 个对象的额度，及时释放。短音不循环。操作自由模型用模型编号，单实体渲染修改限自建客户端实体。虚拟世界先创建再操作，最多 32 个模型。
+托管的标记、粒子、音效和图形等只操作本脚本创建的对象。托管资源有 48 个对象的额度，及时释放。短音不循环。操作自由模型用模型编号，单实体渲染修改限自建客户端实体。虚拟世界先创建再操作，最多 32 个模型。
 相机锁定最长 15 秒。多个方块不能同时占用同一设置。直接设置优先搭配恢复调用。滤镜已被占用时可能返回 false。暂停或结束后不要继续使用旧句柄。
-这里没有 Python 导入、任意系统调用、外部文件、剪贴板或通用服务端权限。客户端无法直接发物品、执行指令或作为结算依据。
+原生方法可能改变全局表现，未托管的设置要在暂停和结束时自行恢复。只使用可信脚本。接口不提供任意 Python、剪贴板或外部文件操作。奖励、物品和世界修改仍由服务端核验。
 <b>【全局函数 · api】</b>
 GetDirFromRot(rot) -&gt; tuple(float,float,float)
 GetHostPlayerId() -&gt; str
@@ -100,6 +110,8 @@ Attr.isEntityOnGround() -&gt; bool
 AuxValue.GetAuxValue() -&gt; int
 <b>【Biome】</b>
 Biome.GetBiomeName(pos) -&gt; str
+<b>【Block】</b>
+Block.LookupBlocksByBlockTag(blockTag) -&gt; list(dict)
 <b>【BlockInfo】</b>
 BlockInfo.GetBlock(pos) -&gt; tuple(str,int)
 BlockInfo.GetBlockClip(pos) -&gt; dict
@@ -115,8 +127,6 @@ BlockInfo.GetParticleEffectIdInBlockEntity(pos,particleKeyName) -&gt; int/None
 BlockInfo.GetTextureAtlasUV(textureKey) -&gt; tuple(float,float,float,float)
 BlockInfo.GetTopBlockHeight(pos) -&gt; int/None
 BlockInfo.SpawnDestroyParticleEffect(name,aux,pos) -&gt; bool
-<b>【BlockTag】</b>
-BlockTag.LookupBlocksByBlockTag(blockTag) -&gt; list(dict)
 <b>【Camera】</b>
 Camera.AddCameraAroundEntityMotion(eID,angularVelocity,axis,lockDir,stopRad,radius) -&gt; int
 Camera.AddCameraAroundPointMotion(center,angularVelocity,axis,lockDir,stopRad) -&gt; int
@@ -558,7 +568,59 @@ VirtualWorld.VirtualWorldDestroy() -&gt; bool
 VirtualWorld.VirtualWorldSetCollidersVisible(isVisible) -&gt; bool
 VirtualWorld.VirtualWorldSetSkyBgColor(color) -&gt; bool
 VirtualWorld.VirtualWorldSetSkyTexture(texturePath,mode) -&gt; bool
-VirtualWorld.VirtualWorldToggleVisibility(isVisible) -&gt; bool</pre><pre id="hits" hidden></pre>
+VirtualWorld.VirtualWorldToggleVisibility(isVisible) -&gt; bool
+<b>【本机查到的其他名称】</b>
+Windows 3.10.0.467018 隔离世界采样。49 类实例列出 710 个方法，全局函数 84 个。这里只补充上面签名表之外的名称，未逐项执行。不同版本、设备、资源和目标对象会有差异。未核对参数时先查官方客户端文档。不要根据名字推断签名。
+Achievement  GetAchievementGatePosition GetEntityId SetAchievementGatePosition
+Action  GetEntityId
+ActorCollidable  GetEntityId SetActorCollidable
+ActorMotion  BeginSprinting EndSprinting GetEntityId SetMotion SetRotationSpeed SetSpeedInLiquid UnLockVerticalMove UnlockInputVector
+ActorRender  AddActorAnimation AddActorAnimationController AddActorBlockGeometry AddActorGeometry AddActorParticleEffect AddActorRenderController AddActorRenderControllerArray AddActorRenderMaterial AddActorScriptAnimate AddActorSoundEffect AddActorTexture AddPlayerAnimation AddPlayerAnimationController AddPlayerAnimationIntoState AddPlayerGeometry AddPlayerParticleEffect AddPlayerRenderController AddPlayerRenderMaterial AddPlayerScriptAnimate AddPlayerSoundEffect AddPlayerTexture ChangeArmorTextures ClearActorBlockGeometry CopyActorAnimationFromPlayer CopyActorGeometryFromPlayer CopyActorRenderMaterialFromPlayer CopyActorTextureFromPlayer DeleteActorBlockGeometry EnableActorBlockGeometryTransparent GetEntityId RebuildActorRender RebuildPlayerRender RemoveActorAnimationController RemoveActorGeometry RemoveActorRenderController RemoveActorTexture RemovePlayerAnimationController RemovePlayerAnimationFromState RemovePlayerGeometry RemovePlayerRenderController ResetActorRender ResetEntityExtraSkin SetActorAllBlockGeometryVisible SetActorBlockGeometryOffset SetActorBlockGeometryRotation SetActorBlockGeometryRotationQuat SetActorBlockGeometryScale SetActorBlockGeometryTransparency SetActorBlockGeometryVisible SetEntityExtraUniforms SetEntityRenderDistance SetEntityUIExtraUniforms SetNotRenderAtAll SetPlayerItemInHandVisible
+Attr  GetEntityId
+AuxValue  GetEntityId
+Biome  GetEntityId
+Block  GetBlankBlockPalette GetBlockPaletteBetweenPos GetBlockPaletteFromPosList GetEntityId
+BlockGeometry  CombineBlockBetweenPosToGeometry CombineBlockFromPosListToGeometry CombineBlockPaletteToGeometry GetEntityId
+BlockInfo  AddTerrainDestroyParticleEffect ChangeBlockTextures CreateFrameEffectForBlockEntity CreateParticleEffectForBlockEntity DestroyCrackFrame GetEntityId GetTopBlockData RegisterOnEntityInside RegisterOnStandOn RegisterOnStepOff RegisterOnStepOn RemoveFrameEffectInBlockEntity RemoveParticleEffectInBlockEntity RemoveTerrainDestroyParticleEffect SetBlockEntityExtraUniforms SetBlockEntityFramePosOffset SetBlockEntityModelPosOffset SetBlockEntityModelRotation SetBlockEntityModelScale SetBlockEntityMolangValue SetBlockEntityParticlePosOffset SetBlockRenderDistance SetCrackFrame SetEnableBlockEntityAnimations UnRegisterOnEntityInside UnRegisterOnStandOn UnRegisterOnStepOff UnRegisterOnStepOn
+BlockUseEventWhiteList  AddBlockItemListenForUseEvent ClearAllListenForBlockUseEventItems GetEntityId RemoveBlockItemListenForUseEvent
+Camera  DepartCamera GetCameraRot GetEntityId ResetCameraBindActorId ResetCameraPos SetCameraBindActorId SetCameraPos SetCameraRot SetCameraRotation UnDepartCamera
+ChunkSource  AddChunkPosWhiteList GetEntityId RemoveChunkPosWhiteList
+CollisionBox  GetEntityId
+CustomAudio  GetEntityId Play
+Dimension  GetCustomAOIHandler GetEntityId
+Drawing  GetEntityId
+Effect  GetEntityId
+EngineType  GetEntityId
+FishingLine  GetEntityId
+Fog  GetEntityId
+Game  AddPickBlacklist ClearPickBlacklist EnableFontBatchRender GetEntityId GetEntityInArea IsHighLevelMultiJointOfficialSkin IsHighLevelOfficialSkin IsMultiJointOfficialSkin IsOfficialSkin SetEmoteSwitch SetRenderLocalPlayer ShowHealthBar
+Health  GetEntityId SetColor SetHealthBarDeviation ShowHealth
+Item  AddDropItemToWorld AddUseItemParticleEffect BindItemToMinecraftModel BindItemToSkeletonModel ChangeItemTexture DeleteClientDropItemEntity GetEntityId RemoveUseItemParticleEffect SetBindBoneForBindItem SetBindItemOffset SetBindItemRotation SetBindItemScale SetCompassEntity SetCompassTarget SetDropItemTransform
+MiniMapClient  GetChunkData GetEntityId
+ModAttr  GetAttr GetEntityId SetAttr
+Model  Bind BindEntityToEntity BindModelSfx BindModelToEntity BindModelToModel GetEntityId GetPlayingAnim PlayAnim PlayAnimation PlayBodyAnim PlayLegAnim RegisterAnim1DControlParam RegisterAnim1DMultiControlParam RemoveAnim1DMultiControlParam ResetBindEntity ResetModel ResetSkin SetAnimSpeed SetEntityOpacity SetEntityShadowShow SetLegacyBindRot SetModel SetModelOffset SetModelPerspectiveEffect SetShowArmModel SetSkin SetTexture ShowCommonHurtColor StopBodyAnim StopLegAnim UnBind UnBindModelToEntity UnBindModelToModel
+Name  GetEntityId SetAlwaysShowName SetShowName
+Operation  GetEntityId SetCanAttack SetCanChat SetCanDrag SetCanInair SetCanJump SetCanMove SetCanOpenInv SetCanPerspective SetCanScreenShot SetCanWalkMode SetHoldTimeThreshold
+ParticleSystem  CreateBindEntity GetBindingModleID GetEntityId
+Physx  AddBoxGeometry GetEntityId RemoveShape RemoveShapeByUserData SetGlobalPose
+Player  ClosePlayerHitBlockDetection ClosePlayerHitMobDetection GetEntityId OpenPlayerHitBlockDetection OpenPlayerHitMobDetection SetPickCenterOffset SetPickRange Swing isInLava isOnGround setMoving setSneaking setSprinting setUsingShield
+PlayerAnim  GetEntityId PlayFpAnimation PlayTpAnimation Reset StopAnimation
+PlayerView  GetControllerLayout GetEntityId GetGamepadKeyMappings GetKeyMappings GetSliderOption GetToggleOption GetUIProfile HighlightBoxSelection SetPlayerFovScale
+Pos  GetEntityId
+PostProcess  AddPostProcess GetEntityId InsertPassToPostprocess PopBackPassInPostprocess PostPassResultToOtherPass PushBackPassToPostprocess RemovePassInPostprocess ResetLensStainTexture SetEnableByName SetParameter
+QueryVariable  GetEntityId Register Set UnRegister
+Recipe  GetEntityId
+Ride  GetEntityId Reset
+Rot  GetEntityId SetPlayerLookAtPos SetRot
+Shape  clampColor discard
+SkyRender  GetEntityId ResetSkyTextures SetSkyTextures SkyTextures
+System  GetCompData GetComponent GetEntitiesFromView GetLevelId GetLocalPlayer GetNeedUpdate GetPlatform HasComponent
+Tame  GetEntityId
+TextBoard  CreateSFXTextBoard GetEntityId SetSize SetTextColor UpdatePos
+TextNotifyClient  GetEntityId
+Time  GetEntityId
+VirtualWorld  BindModel GetEntityId MoveToVirtualWorld
+api  ChangeModel ChangeSneakState ChangeWalkState CheckCanBindUI CheckGameTypeNormal CheckTexturePathVaild ClickInteractGUI CreateComponent GenerateColor GetComponent GetEnableReconnectNetgame GetEngineActor GetEngineCompFactory GetEngineNamespace GetEngineSystemName GetEngineVersion GetGameTypeNormal GetGuiScale GetInputVector GetKeepResourceWhenTransfer GetMinecraftVersion GetOriginArea GetResourceFastload GetRotFromDir_furtureVersion GetScreenDef GetSystem GetTopButtonBackAreaOffset GetTopScreen GetTopUI GetUseEventTuple HideAirSupplyGUI HideArmorGui HideChangePersonGui HideChatGUI HideCrossHairGUI HideEmoteGUI HideExpGui HideFoldGUI HideHealthGui HideHorseHealthGui HideHungerGui HideInteractGui HideJumpGui HideMoveGui HideNameTag HideNeteaseStoreGui HidePlayerName HideSlotBarGui HideSneakGui HideSwimGui HideVoiceGUI HideWalkGui OpenChatGui OpenEmoteGui OpenFoldGui OpenInventoryGui OpenPauseGui PutOn ResetModel SetCrossHair SetHudChatStackPosition SetHudChatStackVisible SimulateJump StartNavTo StopNav UnicodeConvert</pre><pre id="hits" hidden></pre>
 <footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
 </section></main>
 <script>

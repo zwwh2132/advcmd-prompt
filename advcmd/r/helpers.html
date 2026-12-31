@@ -21,14 +21,14 @@ pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
 pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
 @media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
 </style></head><body>
-<header><i aria-hidden="true"></i>终极造物主方块<small>b18c4758</small></header>
-<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=9f9a18f9">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49">自定义 UI</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=b18c4758">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
-<section><h1>常用函数</h1><p>153 个客户端函数，读写法和用途</p>
+<header><i aria-hidden="true"></i>终极造物主方块<small>639ed566</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=389e758f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=639ed566">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=bfd4caff">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=ed89e626">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>常用函数</h1><p>161 个客户端函数，读写法和用途</p>
 <div class="tools"><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
 <output aria-live="polite" id="status"></output>
 <pre id="spec"><b>【通信与计时】</b>
 payload()  本轮收到的数据。emit(消息名[,值])  异步回传。log(值)  写回方块输出，每条最多 300 字。
-listen(事件名,函数名)  订阅本地事件。unlisten([事件名])  退订，省略则全部退订。
+listen(事件名,函数名[,优先级])  订阅本地引擎事件。unlisten([事件名])  退订，省略则全部退订。
 after(秒,函数名)  执行一次。every(秒,函数名)  重复执行。cancel(编号)  取消计时。最多 64 个计时器。
 <b>【玩家、世界与镜头】</b>
 me()  本人 id。pos()  方块坐标。foot([实体])  脚下位置，默认本人。block_at(坐标)  返回 [方块名,附加值] 或空。
@@ -40,7 +40,7 @@ tip(文字)  短提示。sound(音效[,音量,音调])  本地播放一次。pro
 mark(文字,坐标[,秒])  文字板。particle(粒子名,坐标[,秒])  基岩版粒子。remove(编号或图形)  提前释放。标记、粒子及绘图默认 5 秒。
 <b>【原生调用】</b>
 comp(目标,组件名)  取组件。call(对象,方法名[,参数列表])  调用。api(函数名[,参数列表])  调全局函数。enum("AttrType.HEALTH")  取枚举。
-components()  列出目录。methods(对象)  本机可见方法。get(表,键[,默认值])  安全取值。
+components()  列出可见组件名。methods(对象)  列出该对象的本机方法。get(表,键[,默认值])  安全取值。
 <b>【按用途查找】</b>
 方括号表示可选参数或向量。RGB 和 RGBA 每一项用 0 至 1。传入坐标写 [x,y,z]，多参数传列表。临时绘图等最长保留 60 秒。音效名、骨骼、模型、粒子和动画需要本机已加载的资源。
 <b>【世界与寻路】</b>
@@ -149,14 +149,17 @@ engine_fx(资源路径,坐标[,秒])  创建并播放网易粒子
 dispose(类别,编号)  释放 entity、frame、effect、bound 或 model
 <b>【查询与调用】</b>
 native(组件名,方法名[,参数列表,实体])  comp 和 call 的简写，默认以世界为目标
-supports(组件名,方法名)  查询本版本目录是否登记
-events()  列出可监听的客户端事件
+supports(对象或组件名,方法名)  检查公开方法。实体或特效请传对象
+events()  列出有参考资料的本地事件，listen 也可传其他引擎事件名
+sys(命名空间,系统名)  取得已注册的客户端系统引用，未找到返回 null
+apis()  列出当前可见的客户端全局函数
 <b>【自定义 UI · 详细属性和完整示例见界面词条】</b>
 ui_alive([区域])  检查面板或 HUD 是否存在，默认 panel
 ui_bar(id,当前,目标,矩形[,选项])  横向进度条
 ui_bounds(id)  读实际画布矩形，绘制前返回 null
 ui_button(id,文本,矩形,回调名[,选项])  松手执行 int fn(str id)
 ui_close([区域])  关闭本方块的 panel 或 hud，默认 panel
+ui_control(id[,子路径])  取得自己的控件或下级控件引用
 ui_get(id[,字段])  读属性或单个字段，找不到返回 null。输入框的 text 读取实值
 ui_group(id,矩形[,选项])  创建可裁剪的控件组，子控件用 parent 指向它
 ui_hud(矩形[,锚点])  创建个人常驻显示，默认 top_left，跟随隐藏 HUD。仅展示
@@ -166,12 +169,17 @@ ui_input(id,初始文本,矩形[,选项])  单行输入，使用 limit 限制长
 ui_item(id,物品标识符,矩形[,选项])  显示游戏物品图标
 ui_label(id,文本,矩形[,选项])  创建文字，可指定颜色、字号和对齐
 ui_menu(标题,选项列表,回调名)  一次创建最多 15 项的滚动菜单，回调收到从 0 起算的字符串编号
+ui_on(id,事件,函数名)  绑定本地交互，回调 int fn(table e)，空函数名解除
 ui_open(标题,内容宽,内容高)  打开交互面板。已有其他界面或空间不足返回 false
+ui_ready(函数名[,区域])  控件建好后执行一次无参函数，默认当前区域
 ui_rect(id,RGB,矩形[,选项])  纯色背景或分隔线
 ui_remove(id)  移除控件及其子项
+ui_screen([区域])  取得自己的 panel 或 hud 画布引用，默认 panel
 ui_scroll(id,矩形,内容高度[,选项])  纵向滚动区。子项用 parent 指向它，预留右侧 10 单位给滑轨
 ui_set(id,属性表)  局部更新，如 ui_set("score",{text:"12"})
 ui_show(id,可见)  显示或隐藏，组内控件一起生效
+ui_slider(id,初值,矩形[,选项])  0 到 1 的滑杆，使用 value 读写
+ui_template(id,模板名,矩形[,选项])  用已装入的 UI 资源模板创建控件，模板名写 namespace.control
 ui_text(id[,文本])  省略文本时读取，传入时修改文字
 ui_toggle(id,标题,矩形,初值,回调名[,选项])  开关，点击后读 value
 ui_use(区域)  新控件放入 panel 或 hud，不改变已有控件</pre><pre id="hits" hidden></pre>
