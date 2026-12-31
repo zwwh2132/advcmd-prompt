@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选人与调试 · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>60891c7b</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=7a91ca5f">脚本指南</a><b>客户端</b><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/debug?v=60891c7b">选人与调试</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=65e4104a">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=e351f7d8">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=d812e09f">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=16a9fead">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>选人与调试</h1><p>最近玩家、目标切换、调试台、剪贴板、属性与定时器</p>
+<div class="tools"><button data-copy="snippet">复制调试台脚本</button><pre id="snippet" hidden>on start {
+    listen("ServerItemUseOnEvent", "inspect");
+}
+
+int inspect(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p);
+    return 1;
+}
+
+// @client
+var source = "Camera";
+var gray = [0.22,0.29,0.37];
+var green = [0.14,0.46,0.40];
+
+on run {
+    if (!ui_open("客户端调试台",268,146)) { return; }
+    ui_label("info", "", [0,0,268,16], {color:[0.78,0.86,0.92]});
+    ui_button("Camera","镜头",[0,22,86,23],"pick_source",{color:gray});
+    ui_button("Game","游戏",[91,22,86,23],"pick_source",{color:gray});
+    ui_button("api","全局函数",[182,22,86,23],"pick_source",{color:gray});
+    ui_input("method","",[0,54,174,24],{limit:64});
+    ui_button("paste","粘贴方法名",[180,54,88,24],"insert_name",{color:gray});
+    ui_label("result","",[0,84,268,25]);
+    ui_button("check","检查方法",[0,118,116,28],"check");
+    ui_button("copy","复制报告",[123,118,145,28],"export_info");
+    pick_source(source);
+}
+
+int pick_source(str id) {
+    ui_set(source,{color:gray});
+    source = id;
+    ui_set(source,{color:green});
+    ui_text("method", id == "Camera" ? "GetFov" : (id == "Game" ? "GetFps" : "GetGuiScale"));
+    return check(id);
+}
+
+int insert_name(str id) {
+    var s = paste();
+    if (s == null || len(s) == 0 || len(s) &gt; 64) {
+        ui_text("result","请先复制一个不超过 64 字的方法名。");
+        return 0;
+    }
+    ui_text("method",s);
+    return check(id);
+}
+
+int check(str id) {
+    var key = ui_text("method");
+    var total = source == "api" ? len(apis()) : len(methods(comp(0,source)));
+    ui_text("info", "维度 " + dimension() + "   /   " + round(fps()) + " FPS   /   可见接口 " + total);
+    var ok = supports(source,key);
+    ui_set("result",{text:ok ? "本机可用   " + source + "." + key : "未找到可调用的方法，请核对名称和大小写。",color:ok ? [0.46,0.93,0.75] : [1,0.75,0.4]});
+    return ok ? 1 : 0;
+}
+
+int export_info(str id) {
+    check(id);
+    var report = ui_text("info") + "\n" + ui_text("result") + "\n视野 " + fov() + "   生命 " + health();
+    if (copy(report)) { ui_text("result","报告已复制"); }
+    else { ui_text("result","复制失败，请重试。"); }
+    return 1;
+}</pre><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec"><b>【选最近的一位玩家】</b>
+服务端按方块心跳选人，同维度、三维距离，与 near 使用同样的坐标。near(16)[0] 不保证最近。nearest() 不限半径，nearest(16) 限定 16 格，无人时返回 null。
+只在触发当时提示一次，不创建常驻实例：
+on run { var p=nearest(16); if (p!=null) { ui_tip(p,"已选中"); } }
+针对某人启动客户端段：var p=nearest(16); if (p!=null) { client(p,"开始"); }。玩家走远不会自动结束，结束时调用 client_off(p)。
+<b>【随着距离换人】</b>
+以下示例在 12 格内最近的玩家右上角显示调试目标。单独使用这份脚本。
+on start { client_follow(12, "调试目标"); }
+
+// @client
+int show_target() {
+    if (ui_hud([-8,34,132,28],"top_right")) {
+        ui_rect("bg",[0.1,0.14,0.19],[0,0,132,28],{layer:0});
+        ui_label("who",payload(),[8,4,116,20]);
+    }
+    return 1;
+}
+on run { show_target(); ui_text("who",payload()); }
+on resume { show_target(); }
+client_follow 首次立即选择，以后每 5 次服务端方块心跳检查一次。相同目标和数据不重复启动。换人先停旧目标，范围无人清理，重新进入自动启动。等距保留原目标。方块未加载时不推进选人。
+一个方块只有一个最近玩家跟随任务。传入新数据可更新，client_follow(null) 取消。明确 client(pid) 点名的实例不被跟随任务覆盖或清理。只要跟随仍在，单独 client_off 后仍可能重新选中此人。
+<b>【客户端调试台】</b>
+管理员在创造模式选示例模板 → 客户端调试台 → 填入 → 保持运行 → 保存。木棍点击附近地面打开。选择镜头、游戏或全局函数，填写方法名，点击检查。只查当前设备是否提供入口，不执行被查的方法。
+在自己的按钮点击回调中用 copy(文本) 或 call(comp(0,"Game"),"SetClipboardContent",[文本])。读取用 paste() 或 GetClipboardContent。按钮文字以「粘贴」「从剪贴板」「读取剪贴板」或 Paste 开头。后台计时器不能读写。模板只在本机处理粘贴内容。
+var result=try_call(comp(0,"Camera"),"GetFov",[]); if (result.ok) { log(result.value); } else { log(result.error); }
+try_call 会执行方法。ok 只表示调用没有抛出异常，原生接口仍可能返回 false、null 或空集合。检查入口请用 supports。
+<b>【调试常用能力】</b>
+call(comp(0,"Game"),"AddTimer",[1,"done",7]) 约一秒后调用 int done(int n)。AddRepeatedTimer 重复执行，CancelTimer 传脚本内编号。由本地脚本计时，暂停时冻结。
+call(comp(me(),"ModAttr"),"RegisterUpdateFunc",["mymod_value","changed"]) 注册 int changed(table e)，可读 e.oldValue、e.newValue。UnRegisterUpdateFunc 传相同参数。
+api("GetModConfigJson",["modconfigs/example.json"]) 读取已加载资源包配置。可用 CheckWordsValid、CheckNameValid 检查文字。
+镜头、移动和原版 HUD 等会改变本机共有状态，测试结束应显式解除。LockModCameraPitch、LockModCameraYaw、LockInputVector、LockVerticalMove、HideHudGUI 等在暂停或停止时清理。
+CustomAudio 支持播放背景音乐，按名称或编号管理本脚本播放的循环音效。Drawing.RemoveAll 仅移除本脚本图形。多个客户端共享同一台服务器的世界状态，正式服调试请先缩小目标范围。
+<b>【完整脚本】</b>
+on start {
+    listen("ServerItemUseOnEvent", "inspect");
+}
+
+int inspect(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p);
+    return 1;
+}
+
+// @client
+var source = "Camera";
+var gray = [0.22,0.29,0.37];
+var green = [0.14,0.46,0.40];
+
+on run {
+    if (!ui_open("客户端调试台",268,146)) { return; }
+    ui_label("info", "", [0,0,268,16], {color:[0.78,0.86,0.92]});
+    ui_button("Camera","镜头",[0,22,86,23],"pick_source",{color:gray});
+    ui_button("Game","游戏",[91,22,86,23],"pick_source",{color:gray});
+    ui_button("api","全局函数",[182,22,86,23],"pick_source",{color:gray});
+    ui_input("method","",[0,54,174,24],{limit:64});
+    ui_button("paste","粘贴方法名",[180,54,88,24],"insert_name",{color:gray});
+    ui_label("result","",[0,84,268,25]);
+    ui_button("check","检查方法",[0,118,116,28],"check");
+    ui_button("copy","复制报告",[123,118,145,28],"export_info");
+    pick_source(source);
+}
+
+int pick_source(str id) {
+    ui_set(source,{color:gray});
+    source = id;
+    ui_set(source,{color:green});
+    ui_text("method", id == "Camera" ? "GetFov" : (id == "Game" ? "GetFps" : "GetGuiScale"));
+    return check(id);
+}
+
+int insert_name(str id) {
+    var s = paste();
+    if (s == null || len(s) == 0 || len(s) &gt; 64) {
+        ui_text("result","请先复制一个不超过 64 字的方法名。");
+        return 0;
+    }
+    ui_text("method",s);
+    return check(id);
+}
+
+int check(str id) {
+    var key = ui_text("method");
+    var total = source == "api" ? len(apis()) : len(methods(comp(0,source)));
+    ui_text("info", "维度 " + dimension() + "   /   " + round(fps()) + " FPS   /   可见接口 " + total);
+    var ok = supports(source,key);
+    ui_set("result",{text:ok ? "本机可用   " + source + "." + key : "未找到可调用的方法，请核对名称和大小写。",color:ok ? [0.46,0.93,0.75] : [1,0.75,0.4]});
+    return ok ? 1 : 0;
+}
+
+int export_info(str id) {
+    check(id);
+    var report = ui_text("info") + "\n" + ui_text("result") + "\n视野 " + fov() + "   生命 " + health();
+    if (copy(report)) { ui_text("result","报告已复制"); }
+    else { ui_text("result","复制失败，请重试。"); }
+    return 1;
+}</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>

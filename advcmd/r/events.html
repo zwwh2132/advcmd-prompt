@@ -21,8 +21,8 @@ pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
 pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
 @media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
 </style></head><body>
-<header><i aria-hidden="true"></i>终极造物主方块<small>ed89e626</small></header>
-<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=389e758f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=639ed566">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=bfd4caff">原生方法</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=ed89e626">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<header><i aria-hidden="true"></i>终极造物主方块<small>16a9fead</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=7a91ca5f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/debug?v=60891c7b">选人与调试</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=65e4104a">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=e351f7d8">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=d812e09f">原生方法</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=16a9fead">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
 <section><h1>本地事件</h1><p>事件名、回调字段、键鼠和触屏</p>
 <div class="tools"><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
 <output aria-live="polite" id="status"></output>
@@ -30,7 +30,8 @@ pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614
 on start { listen("OnLocalPlayerStartJumpClientEvent","jump"); }
 int jump(table e) { tip("跳跃"); return 1; }
 listen 按事件名向客户端引擎订阅，支持表外事件。可选第三参数为优先级 0 到 10。OnKeyPressInGame 和 OnScriptTickClient 由宿主统一分发。拼错的名字可能注册成功但永不触发，请先核对文档。
-以下 107 个事件列出回调表可用的字段名。使用 get(e,"字段名",默认值) 处理缺失字段。事件为本地副本，设置 cancel 或 ret 不会修改游戏原事件。
+以下 107 个事件列出回调表可用的字段名。使用 get(e,"字段名",默认值) 处理缺失字段。回调接收副本。只对原本含 cancel 或 ret 的引擎事件使用 cancel_event() 或 ret(true)，回调成功后提交。修改副本里的其他字段不会改动原事件。
+其他模组公开的本地事件可用 listen("事件名","函数名",0,"命名空间","系统名")。定向退订 unlisten("事件名","命名空间","系统名")。unlisten("事件名") 退订全部同名事件。自定义事件只读。
 按键只接收游戏 HUD 内的 OnKeyPressInGame。部分事件依赖设备、引擎配置、相关资源或指定时机。过大或含原生对象的事件表会跳过。
 on tick(30) 约一秒一次。OnScriptTickClient 每秒约 30 次。避免在逐帧事件里创建对象或每帧向服务端回传。
 PhysXPostSimulateClientEvent  dimensionId deltaTime

@@ -21,8 +21,8 @@ pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
 pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
 @media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
 </style></head><body>
-<header><i aria-hidden="true"></i>终极造物主方块<small>38773e16</small></header>
-<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=389e758f">脚本指南</a><b>客户端</b><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=639ed566">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=bfd4caff">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=ed89e626">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<header><i aria-hidden="true"></i>终极造物主方块<small>65e4104a</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=7a91ca5f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/debug?v=60891c7b">选人与调试</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=65e4104a">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=e351f7d8">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=d812e09f">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=16a9fead">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
 <section><h1>客户端入门</h1><p>双端通信、生命周期、木棍测距完整脚本</p>
 <div class="tools"><button data-copy="snippet">复制测距脚本</button><pre id="snippet" hidden>on start {
     listen("ServerItemUseOnEvent", "measure");
@@ -81,6 +81,9 @@ on run {
 <pre id="spec"><b>【先试一次】</b>
 管理员用创造模式点击方块 → 示例模板 → 木棍测距 → 填入。返回编辑页，选「保持运行」并保存。填入会替换编辑区，请先保留原稿。
 在方块 16 格内，拿木棍点一个地面方块，再点另一个。两个方块顶面中心之间显示直线距离，8 秒后清除。跳跃可取消，起点保留 30 秒。换玩家各量各的。
+<b>【谁在运行】</b>
+每块方块在服务端有自己的实例。在每位被选中玩家的设备上，同一维度和坐标对应一个客户端实例。两个方块发给同一人，各自有变量、计时器、事件回调和本地控件。同一方块发给两人，两边独立运行。
+client(pid,数据) 按人启动或更新，client_off(pid) 停止点名的实例。只看谁最近用 nearest，持续让最近的人看到界面用 client_follow。具体时序见「选人与调试」。
 <b>【执行顺序】</b>
 在编辑器里写一份脚本。单独一行 // @client 分开两端。上半段运行在服务端，client(pid,数据) 把下半段发给指定玩家。客户端代码会下发给玩家，勿写入秘密。
 首次运行客户端顶层、on start、on run。后续 client 更新 payload()，只触发 on run。只在 on start 登记监听，重复发送时复用或释放旧对象。

@@ -21,14 +21,14 @@ pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
 pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
 @media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
 </style></head><body>
-<header><i aria-hidden="true"></i>终极造物主方块<small>639ed566</small></header>
-<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=389e758f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=639ed566">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=bfd4caff">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=ed89e626">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
-<section><h1>常用函数</h1><p>161 个客户端函数，读写法和用途</p>
+<header><i aria-hidden="true"></i>终极造物主方块<small>e351f7d8</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=7a91ca5f">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/debug?v=60891c7b">选人与调试</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=65e4104a">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=3b84213a">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/controls?v=2189cae3">原生控件</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=e351f7d8">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=d812e09f">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=16a9fead">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>常用函数</h1><p>166 个客户端函数，读写法和用途</p>
 <div class="tools"><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
 <output aria-live="polite" id="status"></output>
 <pre id="spec"><b>【通信与计时】</b>
 payload()  本轮收到的数据。emit(消息名[,值])  异步回传。log(值)  写回方块输出，每条最多 300 字。
-listen(事件名,函数名[,优先级])  订阅本地引擎事件。unlisten([事件名])  退订，省略则全部退订。
+listen(事件名,函数名[,优先级])  订阅引擎事件。监听其他模组已公开的本地事件可追加命名空间和系统名。unlisten([事件名])  退订，省略则全部退订。
 after(秒,函数名)  执行一次。every(秒,函数名)  重复执行。cancel(编号)  取消计时。最多 64 个计时器。
 <b>【玩家、世界与镜头】</b>
 me()  本人 id。pos()  方块坐标。foot([实体])  脚下位置，默认本人。block_at(坐标)  返回 [方块名,附加值] 或空。
@@ -153,6 +153,11 @@ supports(对象或组件名,方法名)  检查公开方法。实体或特效请�
 events()  列出有参考资料的本地事件，listen 也可传其他引擎事件名
 sys(命名空间,系统名)  取得已注册的客户端系统引用，未找到返回 null
 apis()  列出当前可见的客户端全局函数
+try_call(对象,方法名[,参数列表])  返回含 ok、value、error 的表。ok 只代表调用未抛错
+copy(文本)  在本机点击回调写入文本剪贴板，返回是否成功
+paste()  在粘贴按钮点击回调读取文本。空剪贴板返回空文本，系统读取失败返回 null
+cancel_event()  仅在含 cancel 的可取消引擎事件内请求取消
+ret([布尔值])  仅在含 ret 的客户端引擎事件内设置返回标志
 <b>【自定义 UI · 详细属性和完整示例见界面词条】</b>
 ui_alive([区域])  检查面板或 HUD 是否存在，默认 panel
 ui_bar(id,当前,目标,矩形[,选项])  横向进度条
