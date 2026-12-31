@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#143f38">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
-<title>雅乐大师 · MIDI 制谱台</title>
+<title>雅乐大师 · MIDI 制谱台与桥接器</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#173c35;--dark:#103a32;--green:#11604e;--paper:#fffdf5;--gold:#ffd475;--line:#d6d6bd;--muted:#50685c;--rust:#a3351e;font:16px/1.6 'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:#f4f0e1}
 body{margin:0;min-height:100vh;background-image:radial-gradient(#81785825 .8px,transparent .9px);background-size:6px 6px}main,header,footer{width:min(1072px,92%);margin:auto}header,footer,.row,.tools,.meta,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:25px 0 19px}.brand{font:bold 22px 'Songti SC',SimSun,serif;letter-spacing:3px}.brand svg{width:34px}.privacy,small,.sub,footer{font-size:13px;color:var(--muted)}.privacy:before{content:'';display:inline-block;background:#228766;width:8px;height:8px;margin-right:7px;border-radius:50%}
@@ -14,8 +14,23 @@ body{margin:0;min-height:100vh;background-image:radial-gradient(#81785825 .8px,t
 button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;min-height:44px;padding:8px 15px;font-weight:600;background:#fffdf5;transition:background .15s,transform .15s}button:not(:disabled):hover{background:#e7efda}button:not(:disabled):active{transform:translateY(2px)}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d78a32;outline-offset:2px}#choose{color:#382614;border:1px solid #ffdf95;background:var(--gold);box-shadow:0 3px #ad6c28;padding:10px 22px}#choose:hover{background:#ffe6ab}#choose svg{vertical-align:-4px;margin-right:8px}.work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:27px}.card{border-radius:14px;border:1px solid #c7c8ae;background:var(--paper);padding:24px;box-shadow:0 3px #bfbda755;min-width:0}aside{position:sticky;top:16px}h2{font-size:19px;letter-spacing:1px}.num{display:inline-block;padding:3px 7px;border-radius:5px;background:#e4ebd9;margin-right:10px;color:var(--green)}.field{display:block;margin:18px 0;font-weight:600;font-size:14px}input[type=text],textarea,select{width:100%;padding:10px;border-radius:7px;border:1px solid #bcc5af;background:white;font-size:16px;min-height:44px}input[type=text]{margin-top:6px}input:disabled{background:#f5f4ec}.tools{border-top:1px solid var(--line);padding:12px 0 8px;gap:6px;flex-wrap:wrap}.tools button{font-size:13px;padding:6px 10px}.tools strong{margin-right:auto}.empty{text-align:center;margin:10px 0 4px;padding:34px 8px;border:1px dashed #c5cbb5;border-radius:10px;background:#f6f5eb;color:var(--muted);font-size:14px}.empty svg{display:block;margin:auto auto 10px}.part{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.part label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;min-width:0}.part input{accent-color:var(--green);width:21px;height:21px;flex-shrink:0}.part strong,.part small{display:block;overflow-wrap:anywhere}.part select{font-size:14px;padding:8px 4px}.part.off strong{color:var(--muted);text-decoration:line-through}.part.bad small,.error{color:var(--rust)}.part span{min-width:0}.sub{margin-top:12px;overflow-wrap:anywhere}.stamp{background:#faedc9;padding:2px 7px;border-radius:4px;color:#84561b}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:20px 0 12px;background:#f3f3e6;padding:16px;border-radius:9px}.stats b{display:block;font:600 23px/1.3 Consolas,monospace;font-variant-numeric:tabular-nums}.stats small{display:block}.bar{height:5px;background:#e5e5d4;border-radius:10px;overflow:hidden}.bar div{height:100%;background:#268369}#status,#message{font-size:14px;margin:12px 0;min-height:22px;overflow-wrap:anywhere}#message:empty{display:none}#copy{background:var(--green);color:white;border:0;width:100%;padding:13px}#copy:disabled{background:#5c6d60}#copy:hover:not(:disabled){background:var(--dark)}.secondary{display:flex;gap:8px;margin-top:10px}.secondary button{flex:1;font-size:14px;padding:6px}textarea{height:125px;resize:vertical;margin-top:12px;font:14px/1.55 monospace;overflow-wrap:anywhere;word-break:break-all}ol{padding-left:22px;font-size:14px;margin-bottom:0}li{padding:3px 0}li::marker{color:var(--green);font-weight:700}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}summary{font-weight:bold;cursor:pointer}footer{padding:22px 0 40px;flex-wrap:wrap}.footnote{margin-top:16px;line-height:1.75}.hide{display:none!important}
 @media(max-width:780px){.work{grid-template-columns:1fr;gap:16px}aside{position:static}.hero{padding:27px 24px}.art{opacity:.55;width:49%;right:-7%}.hero p{max-width:60%}.select small{max-width:57%}.card{padding:19px}header{padding:18px 0}.brand{font-size:19px;gap:7px}.privacy{font-size:12px}.work{margin-top:20px}}
 @media(max-width:510px){.hero{padding:24px 20px}.art{width:55%;bottom:15%;right:-14%;opacity:.48}.hero p{max-width:76%;font-size:14px}.select small{max-width:100%;font-size:12px}.select{gap:10px}.brand{letter-spacing:1px}.brand svg{width:28px}.part{grid-template-columns:minmax(0,1fr) 90px;gap:6px}.part label{gap:5px}.part input{margin:0}.card{padding:16px}textarea,.part select{font-size:16px}.tools strong{width:100%}.tools button{flex:1}.eyebrow{font-size:10px}.stats b{font-size:20px}.privacy{max-width:46%;text-align:right}h1{font-size:30px}}
+a{color:var(--green);text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid #d78a32;outline-offset:3px}
+.jump{font-size:14px;font-weight:600}.privacy{margin-left:auto}.bridge{margin-top:22px;scroll-margin-top:16px}
+.bridge-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.bridge-top h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bridge-top p{margin-top:6px;font-size:14px}.keyboard{width:58px;flex-shrink:0}
+.bridge-action{margin-left:auto;text-align:center}
+.download{display:flex;gap:9px;align-items:center;justify-content:center;background:var(--green);padding:12px 21px;border-radius:9px;color:white;font-size:15px;text-decoration:none;font-weight:bold}
+.download:hover{background:var(--dark)}.download svg{width:18px}.download small{font:13px/1.4 Consolas,monospace;color:#dcf6e4}
+.bridge .meta{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px;border-top:1px solid var(--line);margin-top:18px;padding-top:13px}
+.bridge h3{font-size:15px;margin:0 0 6px}.bridge ol{margin-top:2px}.bridge summary{cursor:pointer}.bridge details{margin:0;padding:0;border:0}
+.bridge p{font-size:14px;overflow-wrap:anywhere}.bridge .notice{font-size:13px;color:#84561b;margin-top:4px}
+.bridge code{font-size:13px;word-break:break-all}.bridge li code{white-space:nowrap}.bridge .check{margin-top:14px;border-top:1px solid var(--line);padding-top:11px}
+.bridge .check p{margin-top:8px}
+@media(max-width:900px){.keyboard{display:none}.bridge-action{margin:0}.bridge-top{justify-content:space-between}}
+@media(max-width:780px){.bridge .meta{grid-template-columns:1fr;gap:16px}.bridge-top{gap:12px}.bridge-action{width:100%}.bridge{margin-top:16px}}
+@media(max-width:600px){header{flex-wrap:wrap;gap:5px 8px}.jump{font-size:13px}.privacy{order:3;max-width:none;width:100%;text-align:left}.bridge-top h2{gap:6px 10px}.tools button{white-space:nowrap;padding:5px 7px}.bridge h2{font-size:17px}.download{padding:11px 7px}}
 </style></head><body>
-<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect fill="#145344" width="32" height="32" rx="7"/><path fill="#ffdc84" d="M10 9h13v12h-3v-8h-7v10H6v-5h4zm6 9h7v5h-7z"/></svg>雅乐大师</div><span class="privacy">本机转换 · 文件不上传</span></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect fill="#145344" width="32" height="32" rx="7"/><path fill="#ffdc84" d="M10 9h13v12h-3v-8h-7v10H6v-5h4zm6 9h7v5h-7z"/></svg>雅乐大师</div><span class="privacy">本机转换 · 文件不上传</span><a class="jump" href="#bridge">下载 MIDI 桥接器 ↓</a></header>
 <main><section class="hero" id="zone">
 <svg class="art" viewBox="0 0 440 262" aria-hidden="true" shape-rendering="crispEdges">
 <defs><pattern id="groove" width="8" height="8" patternUnits="userSpaceOnUse"><path stroke="#16483e" d="M0 0h8"/></pattern><pattern id="keys" width="42" height="32" patternUnits="userSpaceOnUse"><path fill="#fff0bf" d="M0 0h12v32H0zm14 0h12v32H14zm14 0h12v32H28z"/><path fill="#132e2b" d="M8 0h8v18H8zm14 0h8v18h-8z"/></pattern></defs>
@@ -23,19 +38,48 @@ button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:poi
 <path stroke="#568575" fill="none" d="M16 166h404M16 178h404M16 190h404M16 202h404M16 214h404"/>
 <g transform="translate(142 32)"><path fill="#092c29" d="M8 136h218v51h-18v40h-17v-40H46v40H29v-40H8z"/><path fill="#a45126" d="M18 103h192v31H18zM24 181h15v41H24zm162 0h15v41h-15z"/><path fill="#df8739" d="M12 100h198v20H12zM0 120h222v50H0z"/><path fill="#ffcf72" d="M0 120h222v5H0zM12 100h198v6H12zM0 163h222v7H0z"/><path fill="#462c22" d="M12 128h198v32H12z"/><path fill="url(#keys)" d="M14 128h196v32H14z"/><path fill="#ffd779" d="M36 11h10v92H36zm126 53h6v39h-6z"/><path fill="#cf7936" d="M24 0h26v6h20v6h20v6h20v6h20v6h20v6h20v6h20v6h20v6h-16v5H24z"/><path fill="#722f22" d="M24 59h186v8H24z"/><path fill="#f2cf85" d="M80 79h66v28H80z"/><path stroke="#91602c" stroke-width="3" d="M88 86h18m-18 7h18m12-7h19m-19 7h19"/></g>
 <path fill="#fbd782" d="M89 65h24v31h-14v-9h8V73H95v31H81V94h8zm258-34h5v8h8v5h-8v8h-5v-8h-8v-5h8zM62 136h5v5h-5zm331-33h6v21h-13v-9h7z"/></svg>
-<div class="eyebrow">YAYUE &nbsp; / &nbsp; SCORE STUDIO &nbsp; 04</div><h1>MIDI 制谱台</h1><p>把自己的 MIDI 乐曲带进游戏，交给乐团演奏。</p>
-<div class="select"><button id="choose"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 16V4h6l2 3h8v9H2zM2 10h16"/></svg>选择 MIDI 文件</button><small id="filename">.mid 或 .midi · 也可拖到这里</small></div>
+<div class="eyebrow">YAYUE &nbsp; / &nbsp; SCORE STUDIO &nbsp; 04</div><h1>MIDI 制谱台</h1><p>将 MIDI 文件转换为游戏乐团可用的多声部乐谱。</p>
+<div class="select"><button id="choose"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2 16V4h6l2 3h8v9H2zM2 10h16"/></svg>选择 MIDI 文件</button><small id="filename">.mid 或 .midi · 支持拖放文件</small></div>
 <input hidden type="file" id="file" accept=".mid,.midi,audio/midi,audio/x-midi"></section>
 <div class="work"><section class="card"><div class="row"><h2><b class="num">01</b>整理声部</h2><span class="count" id="source">—</span></div>
 <label class="field">曲名<input id="title" type="text" disabled autocomplete="off" placeholder="选择文件后可修改曲名"></label>
-<div class="tools"><strong>保留的音轨</strong><button disabled id="all">全选</button><button disabled id="none">清空</button><button disabled id="group">同类合并</button><button disabled id="reset">还原</button></div>
-<div id="empty" class="empty"><svg width="86" height="41" viewBox="0 0 86 41" aria-hidden="true"><path stroke="#baba99" d="M0 4h86M0 12h86M0 20h86M0 28h86M0 36h86"/><path fill="#3b7661" d="M8 22h18v5H8zm20-12h12v5H28zm15 8h25v5H43zm25-8h10v5H68z"/></svg>选择文件后，这里会列出各条音轨。</div>
-<div id="parts"></div><p class="sub" id="help">相同声部编号会合并。鼓轨与旋律分开，最多保留 16 个声部。</p><p id="notice" class="sub"></p>
-<details><summary>格式与限制</summary><p class="footnote">支持标准 MIDI 0 / 1 型、每拍计时（PPQ）。可导入 MIDI 21–108，最多 48,000 音、1 小时；每个 50 毫秒时间格最多 96 次起音。乐谱上限 2,400,000 字节。超限时请取消部分音轨，网页不会自动删音或移调。</p><p class="footnote">旧版 JSON 乐谱不必重转，直接复制原文到游戏导入。仅使用你有权使用的文件。</p></details></section>
-<aside class="card"><div class="row"><h2><b class="num">02</b>带进游戏</h2><span class="stamp">V4</span></div><div class="stats"><div><small>输出声部</small><b id="tracks">—</b></div><div><small>音符总数</small><b id="notes">—</b></div><div><small>演奏时长</small><b id="length">—</b></div><div><small>乐谱大小</small><b id="size">—</b></div></div><div class="bar"><div id="meter" style="width:0"></div></div>
-<div role="status" id="status">请先选择 MIDI 文件。</div><button disabled id="copy">复制乐谱</button><div class="secondary"><button disabled id="manual">手动全选</button><button disabled id="save">保存 JSON</button></div><p id="message" role="status"></p><div hidden id="backup"><textarea id="text" readonly aria-label="完整乐谱文本" spellcheck="false" wrap="soft"></textarea><small>长按文本 → 全选 → 复制。电脑可按 Ctrl / ⌘ + A，再按 Ctrl / ⌘ + C。</small></div>
-<ol><li>在玩游戏的设备上复制乐谱。</li><li>回到游戏，打开指挥谱台的「曲库」。</li><li>点「管理」→「从剪贴板导入」。如系统询问，请允许粘贴。</li><li>选中乐曲，在「声部」中分配乐器。</li></ol></aside></div></main>
-<footer><span>雅乐大师 · 本地制谱工具</span><span>不上传文件，不读取剪贴板</span></footer>
+<div class="tools"><strong>音轨选择</strong><button disabled id="all">全选</button><button disabled id="none">取消全选</button><button disabled id="group">同类合并</button><button disabled id="reset">还原</button></div>
+<div id="empty" class="empty"><svg width="86" height="41" viewBox="0 0 86 41" aria-hidden="true"><path stroke="#baba99" d="M0 4h86M0 12h86M0 20h86M0 28h86M0 36h86"/><path fill="#3b7661" d="M8 22h18v5H8zm20-12h12v5H28zm15 8h25v5H43zm25-8h10v5H68z"/></svg>请选择 MIDI 文件以查看音轨。</div>
+<div id="parts"></div><p class="sub" id="help">编号相同的音轨将合并为一个声部。鼓轨与旋律轨须分开，最多保留 16 个声部。</p><p id="notice" class="sub"></p>
+<details><summary>格式与限制</summary><p class="footnote">支持标准 MIDI 0 型和 1 型，采用每拍计时（PPQ）。源文件上限为 16 MiB，音高范围为 MIDI 21–108。每首乐谱最多包含 48,000 个音符，时长不超过 1 小时，每 50 毫秒最多 96 次起音。乐谱上限为 2,400,000 字节。超限时请取消勾选部分音轨或分段导出。</p><p class="footnote">旧版 JSON 乐谱可直接复制全文并在游戏中导入。请仅转换已获授权或自行创作的乐曲。</p></details></section>
+<aside class="card"><div class="row"><h2><b class="num">02</b>导入游戏</h2><span class="stamp">V4</span></div><div class="stats"><div><small>输出声部</small><b id="tracks">—</b></div><div><small>音符总数</small><b id="notes">—</b></div><div><small>演奏时长</small><b id="length">—</b></div><div><small>乐谱大小</small><b id="size">—</b></div></div><div class="bar"><div id="meter" style="width:0"></div></div>
+<div role="status" id="status">请先选择 MIDI 文件。</div><button disabled id="copy">复制乐谱</button><div class="secondary"><button disabled id="manual">显示全文</button><button disabled id="save">保存 JSON</button></div><p id="message" role="status"></p><div hidden id="backup"><textarea id="text" readonly aria-label="完整乐谱文本" spellcheck="false" wrap="soft"></textarea><small>移动端可长按文本，选择「全选」和「复制」。电脑端可按 Ctrl + A 全选，再按 Ctrl + C 复制。</small></div>
+<ol><li>在运行游戏的设备上选择「复制乐谱」。</li><li>在游戏中打开指挥谱台，选择「曲库」。</li><li>在「存档」页选择「导入乐谱」，再选择「剪贴板导入」。同一存档的其他玩家也可使用该乐谱。</li><li>选中乐曲并选择「选用」，在「声部」页分配乐器。</li></ol><details><summary>如何仅保存到本地？</summary><p class="footnote">在通用模组设置中打开「雅乐大师」的「我的曲库」，切换至「本地」页，依次选择「导入乐谱」和「剪贴板导入」。需要与其他玩家共享时，再选择「上传到存档」。</p></details></aside></div>
+<section class="card bridge" id="bridge" aria-labelledby="bridge-title">
+<div class="bridge-top">
+<svg class="keyboard" viewBox="0 0 58 48" aria-hidden="true"><rect width="58" height="48" rx="8" fill="#145344"/>
+<path stroke="#ffd475" stroke-width="3" d="M7 10h10m3 0h4m17 0h10"/>
+<path stroke="#fff3c6" stroke-width="6" d="M9 19v21m8-21v21m8-21v21m8-21v21m8-21v21m8-21v21"/>
+<path stroke="#173c35" stroke-width="4" d="M13 19v13m8-13v13m16-13v13m8-13v13"/></svg>
+<div><h2 id="bridge-title">MIDI 桥接器 <span class="stamp">Windows 64 位 · RC2</span></h2>
+<p>使用 MIDI 键盘在游戏中实时演奏。仅转换乐谱无需下载。</p>
+<p class="notice" id="warning">程序未签名。请核实下载来源，如有疑问请勿运行。</p></div>
+<div class="bridge-action"><a class="download" id="download" href="./YaYueMIDI-Win64-RC2.zip" download="YaYueMIDI-Win64-RC2.zip" aria-describedby="warning">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5" stroke="currentColor" stroke-width="2" fill="none"/></svg>下载桥接器 <small>ZIP · 10.9 MiB</small></a></div>
+</div>
+<div class="meta"><div><h3>连接 MIDI 键盘</h3>
+<ol><li>将键盘连接到电脑，进入启用了《雅乐大师》的世界。</li>
+<li>解压后运行 <code>YaYueMIDI-RC2.exe</code>。</li>
+<li>核对「MIDI 设备」和「游戏实例」，选择「开始桥接」。</li>
+<li>显示「游戏已连接」后，在游戏中使用乐器、坐上对应琴凳或手持小提琴。确认「演奏目标」后即可演奏。</li></ol></div>
+<div><h3>演奏与断开连接</h3>
+<p>关闭演奏面板或离开琴凳后仍可演奏。请与已连接的方块乐器保持在 25 格以内。</p>
+<p class="sub">更换设备、切换游戏或退出前，请松开琴键和踏板，选择「停止桥接」。</p>
+<details class="check"><summary>未识别设备或演奏无声</summary>
+<p>请检查 USB 数据线及驱动程序，关闭占用设备的其他软件，再选择「刷新设备」。</p>
+<p>「设备已打开」仅表示键盘已连接。请确认「游戏回执」显示「游戏已连接」，并检查演奏目标和乐器音量。</p>
+<p>钢琴的「输入方式」应为「全部」或「仅 MIDI」。其他乐器请开启「MIDI 输入」。</p></details>
+<details class="check"><summary>文件校验与版本信息</summary>
+<p>RC2 为候选版本，适用于 64 位 Windows。程序通过本机游戏配置目录传输 MIDI 数据，无需安装 Python。</p>
+<p>ZIP 文件 SHA-256<br><code id="zip-hash">4c3382c1f9be76337704a658ea09d361b41aa540de90fddf05ff5af1943b6a43</code></p>
+<p>可执行文件 SHA-256<br><code>327134900457982b43638cf3e8e95c52a2f3e398795dd73714b6959c5b2cca77</code></p></details></div></div>
+</section></main>
+<footer><span>雅乐大师 · MIDI 工具</span><span>制谱台不上传文件，也不读取剪贴板</span></footer>
 <noscript>请启用 JavaScript 后使用本地转换。</noscript>
 <script>
 'use strict';
@@ -57,12 +101,12 @@ function parseMidi(buffer){
   function num(n){let x=0;while(n--)x=x*256+byte();return x}
   function vlq(){let x=0;for(let j=0;j<4;j++){const b=byte();x=x*128+(b&127);if(b<128)return x}throw Error('无效的 MIDI 变长数值。')}
   function chunk(id){
-    requireOK(String.fromCharCode(byte(),byte(),byte(),byte())===id,'不是标准 MIDI 文件，或区块损坏。');
+    requireOK(String.fromCharCode(byte(),byte(),byte(),byte())===id,'文件格式不符合标准 MIDI 规范，或数据块已损坏。');
     const size=num(4);requireOK(size<=end-pos,'MIDI 区块长度异常。');return pos+size;
   }
   const head=chunk('MThd'),format=num(2),total=num(2),ppq=num(2);
-  requireOK(head>=pos&&format<2&&total>0&&(format!==0||total===1),'请导出标准 0 型或 1 型 MIDI。');
-  requireOK(ppq>0&&ppq<32768,'请改用每拍计时（PPQ）导出，暂不支持 SMPTE。');
+  requireOK(head>=pos&&format<2&&total>0&&(format!==0||total===1),'请导出为标准 MIDI 0 型或 1 型文件。');
+  requireOK(ppq>0&&ppq<32768,'暂不支持 SMPTE 计时。请使用每拍计时（PPQ）重新导出。');
   requireOK(total<=512,'输入轨数超过 512，请先精简工程。');pos=head;
   for(let tr=0;tr<total;tr++){
     end=chunk('MTrk');let tick=0,running=0;
@@ -84,7 +128,7 @@ function parseMidi(buffer){
       const op=st>>4,ch=st&15,x=byte(),y=(op===12||op===13)?0:byte();
       requireOK(x<128&&y<128,'MIDI 数据字节异常。');
       if(op===8||op===9||op===12||op===11&&[64,120,121,123].includes(x))events.push({tick,tr,ch,op,x,y});
-      else if(op===14||op===10||op===13||op===11)warnings.add('弯音、触后和其他控制器不写入 v4。');
+      else if(op===14||op===10||op===13||op===11)warnings.add('V4 乐谱不保留弯音、触后及其他未支持的控制器信息。');
     }
     end=data.length;
   }
@@ -124,11 +168,11 @@ function parseMidi(buffer){
       finish(q,ms);if(q.head===q.notes.length)c.held.delete(key);
     }
   }
-  for(const c of channels){if(c.down!==null){up(c,time(lastTick));warnings.add('未抬起的踏板按文件末尾结束。')}}
-  if(unmatched)warnings.add(unmatched+' 个没有对应起音的松键已忽略。');
-  if(short)warnings.add(short+' 个不足 1 毫秒的音已设为 1 毫秒。');
+  for(const c of channels){if(c.down!==null){up(c,time(lastTick));warnings.add('未释放的延音踏板已按乐曲结束时间处理。')}}
+  if(unmatched)warnings.add(unmatched+' 个未匹配起音的松键事件已忽略。');
+  if(short)warnings.add(short+' 个时长不足 1 毫秒的音符已调整为 1 毫秒。');
   const parts=Array.from(rows.values()).sort((a,b)=>a.tr-b.tr||a.ch-b.ch||a.program-b.program);
-  requireOK(parts.length,'没有找到可用的起音事件。');
+  requireOK(parts.length,'未检测到有效的起音事件。');
   parts.forEach((r,i)=>{
     r.group=i+1;r.name=names[r.tr]||LABEL[r.tone]+' '+(i+1);
     if(r.min<21||r.max>108)r.error='音高超出 21–108';
@@ -144,20 +188,20 @@ function interval(pedal,off){
 }
 function convert(parts,title){
   const n=title.trim(),groups=new Map(),attacks=new Map(),tracks=[];
-  requireOK(n&&n.length<=48&&!/[\x00-\x1f§]/.test(n),'请填写 1–48 字的曲名，不含 § 或控制符。');
-  try{encodeURIComponent(n)}catch(err){throw Error('曲名有不完整的字符，请重新输入。')}
+  requireOK(n&&n.length<=48&&!/[\x00-\x1f§]/.test(n),'曲名长度应为 1–48 个字符，且不得包含 § 或控制字符。');
+  try{encodeURIComponent(n)}catch(err){throw Error('曲名包含无效字符，请重新输入。')}
   let count=0,duration=0,folded=false,mixed=false;
   for(const r of parts){
     if(!r.enabled)continue;
-    requireOK(!r.error,'第 '+(r.tr+1)+' 轨 · '+r.name+'：'+r.error+'，请取消该轨或修正源文件。');
-    requireOK(r.group<=16,'请把未分组的音轨分到 1–16 号声部，或点「同类合并」。');
-    count+=r.notes.length;requireOK(count<=48000,'音符超过 48,000，请取消部分音轨或分段导出。');
+    requireOK(!r.error,'第 '+(r.tr+1)+' 轨 · '+r.name+'：'+r.error+'。请取消勾选该音轨或修正源文件。');
+    requireOK(r.group<=16,'请将未分组的音轨分配至 1–16 号声部，或选择「同类合并」。');
+    count+=r.notes.length;requireOK(count<=48000,'音符超过 48,000，请取消勾选部分音轨或分段导出。');
     if(!groups.has(r.group))groups.set(r.group,[]);groups.get(r.group).push(r);
   }
   requireOK(count,'请至少保留一条音轨。');
   for(const id of Array.from(groups.keys()).sort((a,b)=>a-b)){
     const group=groups.get(id),first=group[0],tone=first.tone,notes=[],used=new Set();
-    requireOK(group.every(r=>(r.tone==='drums')===(tone==='drums')),'第 '+id+' 声部混有鼓轨和旋律，请分配不同编号。');
+    requireOK(group.every(r=>(r.tone==='drums')===(tone==='drums')),'第 '+id+' 声部同时包含鼓轨和旋律轨，请分别指定声部编号。');
     if(group.some(r=>r.tone!==tone))mixed=true;
     // A v4 pedal is track-wide. Bake each channel's own sustain when merging
     // different channels; never sustain the other channel's notes by accident.
@@ -205,7 +249,7 @@ function refresh(){
     requireOK(len<=LIMIT,'超过 2,400,000 字节，请减少音轨或分段导出。');
     const msg=['已生成乐谱，保留原音高和力度。'];
     if(result.folded)msg.push('独立踏板延音已计入各音符时长。');
-    if(result.mixed)msg.push('不同乐器合并时，按组内首轨推荐乐器。');
+    if(result.mixed)msg.push('合并不同音色的音轨后，推荐乐器以首条音轨为准。');
     output=result.raw;enable(true);setStatus(msg.join(' '));
   }catch(e){setStatus(e.message,true)}
 }
@@ -238,15 +282,15 @@ for(const id of ['all','none','group','reset'])el(id).onclick=()=>{
 el('title').oninput=refresh;
 async function loadFile(file){
   if(!file)return;
-  const ticket=++version;src=null;clearOutput();render();el('title').value='';text('notice','');text('source','—');text('help','相同编号会合并，最多保留 16 个声部。');
+  const ticket=++version;src=null;clearOutput();render();el('title').value='';text('notice','');text('source','—');text('help','编号相同的音轨将合并，最多保留 16 个声部。');
   text('filename',file.name);setStatus('正在本机解析…');
   try{
     requireOK(/\.midi?$/i.test(file.name),'请选择 .mid 或 .midi 文件。');
     requireOK(file.size<=16*1024*1024,'源文件超过 16 MiB，请分段导出后再选择。');
-    const bytes=await new Promise((ok,bad)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=()=>bad(Error('无法读取文件，请先将它存到本机。'));reader.readAsArrayBuffer(file)});
+    const bytes=await new Promise((ok,bad)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=()=>bad(Error('无法读取文件。请将文件保存至本机后重试。'));reader.readAsArrayBuffer(file)});
     if(ticket!==version)return;
     src=parseMidi(bytes);el('title').value=clean(file.name.replace(/\.midi?$/i,''))||'未命名乐曲';
-    text('help','相同编号会合并。鼓轨与旋律分开。'+(src.tempos?src.tempos+' 个速度标记已换算为毫秒。':'无速度标记，按 120 BPM 换算。'));
+    text('help','编号相同的音轨将合并。鼓轨与旋律轨须分开。'+(src.tempos?src.tempos+' 个速度标记已换算为毫秒。':'无速度标记，按 120 BPM 换算。'));
     render();
   }catch(e){if(ticket===version){src=null;render();clearOutput();setStatus(e.message,true);text('notice',e.message)}}
 }
@@ -259,14 +303,14 @@ el('zone').ondrop=e=>{el('zone').classList.remove('drag');loadFile(e.dataTransfe
 function manual(){
   if(!output)return;el('backup').hidden=false;
   const box=el('text');box.value=output;box.focus();box.select();box.setSelectionRange(0,output.length);
-  text('message','请复制下方全部文本，再回到游戏。');
+  text('message','请复制下方完整文本，然后在游戏曲库中导入。');
 }
 el('manual').onclick=manual;
 el('copy').onclick=async()=>{
   if(!output)return;const current=edit;
   try{if(!window.isSecureContext||!navigator.clipboard)throw Error('manual');
     await navigator.clipboard.writeText(output);
-    if(current===edit)text('message','已复制。请回游戏打开曲库。');
+    if(current===edit)text('message','乐谱已复制。请在游戏中打开曲库并导入。');
   }catch(e){if(current===edit)manual()}
 };
 el('save').onclick=()=>{
