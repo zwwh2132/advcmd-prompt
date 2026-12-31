@@ -21,13 +21,15 @@ pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
 pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
 @media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
 </style></head><body>
-<header><i aria-hidden="true"></i>终极造物主方块<small>761a7f8c</small></header>
-<main><nav aria-label="文档目录"><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<header><i aria-hidden="true"></i>终极造物主方块<small>9f9a18f9</small></header>
+<main><nav aria-label="文档目录"><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=9f9a18f9">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=b18c4758">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
 <section><h1>脚本指南与 AI 提示词</h1><p>复制提示词，粘贴给 AI，再写下想要的效果。若 AI 无法打开链接，复制全文和所需的客户端词条。</p>
 <div class="tools"><button data-copy="snippet">复制 AI 提示词</button><pre id="snippet" hidden>请为网易《我的世界》基岩版的「终极造物主方块」写脚本。先读写法文档，按其中的卡片和输出格式回复。
-https://commandprompt-10m3c3qs.maozi.io/advcmd?v=761a7f8c
+https://commandprompt-10m3c3qs.maozi.io/advcmd?v=9f9a18f9
 涉及本地画面、镜头或输入时，再读客户端入门及相关函数、方法或事件词条。
 https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16
+需要自定义面板、输入框、菜单或 HUD 时，按这份控件说明写。
+https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49
 若无法读取，请告诉我需要粘贴哪一页。没有具体需求时，先给文档里的三行卡片，再问我想实现什么。</pre><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
 <output aria-live="polite" id="status"></output>
 <pre id="spec">终极造物主方块 · 网易基岩版脚本写作指南
@@ -41,6 +43,7 @@ https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16
 <b>【先选在哪一端运行】</b>
 默认整段在服务端运行。方块、物品、伤害、权限、存档及结算由服务端决定。只显示进度、出题、播音或短提示可直接用第 4 节的 ui_*。
 准星、键鼠触屏、投影、描边、世界文字、镜头和本地特效用客户端段。旧版没有「木棍测距」时，先核对该版本客户端函数。
+自定义 UI 必须查第 5 节的「自定义 UI」词条。确认此版本已有「随身采集单」。简单菜单用 ui_menu，自由布局先判断 ui_open 或 ui_hud 成功，再创建控件。传入函数名字符串，回调 int fn(str id)。
 双端脚本只放一个单独成行的 // @client。前面用 client(玩家id,数据) 发送，后面用 payload() 接收。两端不共享变量、函数及对象。正文合计最多 8192 字。
 按需打开第 5 节对应词条，先用现成函数，再查已登记的原生方法。官方文档有同名 API 也要核对端别、对象、参数和本版本目录。不要输出 Python、JavaScript、导入语句或直接访问引擎的代码。
 <b>【1】语法</b>
@@ -152,8 +155,10 @@ pos() 就是方块坐标，没有预设的 id 变量。近距离优先 near。sp
 <b>【5】客户端与常用配方</b>
   #client 客户端入门 —— 关键词：双端通信、生命周期、木棍测距完整脚本
       <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16</a>
-  #helpers 常用函数 —— 关键词：130 个客户端函数，读写法和用途
-      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=6f43a11a</a>
+  #forms 自定义 UI —— 关键词：交互面板、滚动菜单、输入框、按钮、常驻 HUD 与采集单完整脚本
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49</a>
+  #helpers 常用函数 —— 关键词：153 个客户端函数，读写法和用途
+      <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=b18c4758">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=b18c4758</a>
   #sdk 原生方法 —— 关键词：组件、参数顺序、返回值、全局函数
       <a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb</a>
   #events 本地事件 —— 关键词：事件名、回调字段、键鼠和触屏

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自定义 UI · 终极造物主方块</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:0 28px 56px;background:#f6f8f8;color:#203137;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:23px 0;border-bottom:1px solid #dce4e4;font-size:17px;font-weight:bold}
+header i{width:21px;height:21px;border:5px solid #087962;box-shadow:inset 0 0 0 2px #f6f8f8;background:#e7ac47}
+header small{margin-left:auto;font:12px monospace;color:#567172}main{display:grid;grid-template-columns:184px minmax(0,1fr);gap:30px;padding-top:26px}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;align-self:start}
+a{text-decoration:none;color:#245658}nav a{border-radius:7px;padding:7px 12px;font-size:14px}
+nav a:hover,button:hover{filter:brightness(.94);background-color:#dceae8;color:#12312c}
+nav [aria-current]{background:#daf1e9;color:#00614c;font-weight:bold}
+nav b{font-size:12px;letter-spacing:1px;color:#697e81;padding:10px 12px 2px}
+h1{font-size:26px;margin:0}p{color:#53676d;margin:3px 0 16px}section{min-width:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+input,button{font:inherit;font-size:14px;color:inherit;border:1px solid #c6d5d5;border-radius:7px;padding:8px 12px;background:white}
+button{cursor:pointer;white-space:nowrap}button:first-child{background:#087962;color:white;border-color:#087962}
+input{flex:1;min-width:150px}pre{margin:0;padding:22px;background:white;border:1px solid #dce4e4;border-radius:12px;font:14px/1.9 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{font:600 16px/2.35 "Microsoft YaHei",system-ui;color:#076652}
+pre a{color:#006b78;text-decoration:underline}output{font-size:13px;color:#00614c}footer{font-size:13px;color:#52676d;margin-top:20px}
+@media(max-width:760px){body{padding:0 14px 32px}header{padding:14px 0;font-size:16px}main{display:block;padding-top:14px}nav{flex-direction:row;flex-wrap:wrap;position:static;margin-bottom:12px}nav b{display:none}nav a{padding:4px 8px;font-size:13px}h1{font-size:22px}input{flex-basis:100%}button{padding:7px 10px}pre{padding:13px;font-size:13px}p{font-size:14px}}
+</style></head><body>
+<header><i aria-hidden="true"></i>终极造物主方块<small>44dd4b49</small></header>
+<main><nav aria-label="文档目录"><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd?v=9f9a18f9">脚本指南</a><b>客户端</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/client?v=38773e16">客户端入门</a><a aria-current="page" href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/forms?v=44dd4b49">自定义 UI</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/helpers?v=b18c4758">常用函数</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/sdk?v=4e295ceb">原生方法</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/events?v=9c7be5bb">本地事件</a><b>服务端配方</b><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/fly?v=dd29cba6">让生物飞</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/follow?v=5dd87579">驯服 + 属主 + 跟随</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/read_block?v=d9d1a730">读方块 / 改方块</a><a href="https://commandprompt-10m3c3qs.maozi.io/advcmd/r/player_item?v=006aa320">取玩家手上 / 背包的物品</a></nav>
+<section><h1>自定义 UI</h1><p>交互面板、滚动菜单、输入框、按钮、常驻 HUD 与采集单完整脚本</p>
+<div class="tools"><button data-copy="snippet">复制采集单脚本</button><pre id="snippet" hidden>on start {
+    listen("ServerItemUseOnEvent", "open_list");
+}
+
+int open_list(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p);
+    return 1;
+}
+
+// @client
+var items = ["minecraft:apple", "minecraft:iron_ingot", "minecraft:diamond"];
+var names = ["苹果", "铁锭", "钻石"];
+var current = 0;
+var target = 16;
+var chosen = 0;
+var watch = false;
+var last = -1;
+var green = [0.14, 0.46, 0.40];
+var gray = [0.23, 0.30, 0.37];
+
+on run {
+    if (!ui_open("随身采集单", 262, 142)) { return; }
+    chosen = current;
+    for (var i = 0; i &lt; 3; i++) {
+        ui_button(str(i), names[i], [i*89, 0, 84, 24], "select_item", {color:gray});
+    }
+    ui_rect("card", [0.15,0.21,0.27], [0,31,262,48], {layer:0});
+    ui_item("icon", items[chosen], [8,42,26,26]);
+    ui_label("count", "", [42,36,112,16]);
+    ui_bar("bar", 0, target, [42,59,109,5]);
+    ui_label("goal", "目标", [161,44,27,22]);
+    ui_input("qty", str(target), [191,43,62,24], {limit:3});
+    ui_label("note", "输入 1 到 999，按背包内的数量统计。", [0,84,262,22], {color:[0.74,0.82,0.88]});
+    ui_button("off", "取消跟踪", [0,114,102,28], "stop_watch", {color:gray,enabled:watch});
+    ui_button("pin", "显示在屏幕上", [110,114,152,28], "start_watch");
+    select_item(str(chosen));
+}
+
+int select_item(str id) {
+    ui_set(str(chosen), {color:gray});
+    chosen = num(id);
+    ui_set(id, {color:green});
+    ui_set("icon", {item:items[chosen]});
+    preview();
+    return 1;
+}
+
+int preview() {
+    var n = item_count(items[chosen]);
+    var qty = num(ui_text("qty"));
+    ui_text("count", names[chosen] + "  × " + n);
+    ui_set("bar", {value:n,total:max(1,qty)});
+    ui_text("note", qty &lt; 1 || qty &gt; 999 || qty != floor(qty) ? "请输入 1 到 999 之间的整数。" : "输入 1 到 999，按背包内的数量统计。");
+    return 1;
+}
+
+int start_watch(str id) {
+    var qty = num(ui_text("qty"));
+    if (qty &lt; 1 || qty &gt; 999 || qty != floor(qty)) { preview(); return 0; }
+    ui_close("hud");
+    if (!ui_hud([6,32,126,32])) { ui_text("note","显示空间不足，请调整界面缩放。"); return 0; }
+    current = chosen;
+    target = qty;
+    watch = true;
+    last = -1;
+    ui_rect("bg", [0.10,0.14,0.19], [0,0,126,32], {alpha:0.92,layer:0});
+    ui_item("pic", items[current], [5,6,20,20]);
+    ui_label("status", "", [30,3,94,16]);
+    ui_bar("meter", 0, target, [30,21,88,4]);
+    refresh();
+    ui_close();
+    return 1;
+}
+
+int stop_watch(str id) {
+    watch = false;
+    ui_close("hud");
+    ui_close();
+    return 1;
+}
+
+int refresh() {
+    var n = item_count(items[current]);
+    if (n == last) { return 0; }
+    last = n;
+    ui_text("status", names[current] + "  " + n + " / " + target);
+    ui_set("meter", {value:n});
+    return 1;
+}
+
+on tick(15) {
+    if (ui_alive()) { preview(); }
+    if (watch &amp;&amp; ui_alive("hud")) { refresh(); }
+}
+
+on pause { watch = false; }</pre><button data-copy="spec">复制全文</button><input type="search" id="filter" aria-label="搜索本页" placeholder="搜索本页的函数、事件或关键字"></div>
+<output aria-live="polite" id="status"></output>
+<pre id="spec"><b>【先试随身采集单】</b>
+点击方块 → 示例模板 → 随身采集单 → 填入。返回编辑页，选「保持运行」并保存。模板会替换编辑区，请先保留原稿。
+拿木棍点 16 格内的地面，选物品，输入 1 到 999 的整数，点「显示在屏幕上」。进度跟随背包数量变化。再点地面可取消跟踪。右上角 × 只关闭设置，保留已固定的进度。
+<b>【快速菜单】</b>
+以下片段放在客户端段。服务端仍须通过 client(pid) 触发。选择回调收到字符串编号，从 0 开始。滚动过后松手不会选中。
+on run { ui_menu("查看状态", ["生命", "饥饿值", "护甲"], "choose"); }
+int choose(str id) {
+    var data = [health(), food(), armor()];
+    ui_close();
+    tip("当前数值 " + data[num(id)]);
+    return 1;
+}
+<b>【自由布局】</b>
+只在 // @client 下使用。每块方块为每位玩家分别维护 panel 和 hud，分别最多一个。ui_open 或 ui_hud 成功后，新控件加入该区域。ui_use 可切换，更新和移除直接用 id。
+panel 有标题和独立 ×。宽高参数为内容区域，外框另占宽 24、高 48。内容宽至少 100。只在游戏主画面打开，不打断其他菜单。先判断返回值。关闭后可重新打开。
+hud 是随 F1 和隐藏 HUD 隐去的展示层。hud 的矩形为 [向右偏移,向下偏移,宽,高]，支持 top_left、top_middle、top_right、left_middle、center、right_middle、bottom_left、bottom_middle、bottom_right。例如 ui_hud([-8,36,100,28],"top_right") 靠右上。
+子控件矩形为 [x,y,宽,高]，相对父区域左上角，使用 screen_size() 的画布单位。每个脚本两块区域合计 96 个控件。id 是唯一非空文本。分组内使用 {parent:"组名"}，先创建父组。滚动内容高度不得小于视口，子控件可用宽度为滚动区宽度减 10。
+屏幕创建和批量更新在后续客户端帧完成。ui_get 立刻可读设置，ui_bounds 在绘制完成后才有值。打开返回 false 时本次直接结束或提示重试。断电、拆除、切维度、换脚本和 client_off 都会清理，恢复供电后按需重新创建。
+<b>【接口】</b>
+ui_alive([区域])  检查面板或 HUD 是否存在，默认 panel
+ui_bar(id,当前,目标,矩形[,选项])  横向进度条
+ui_bounds(id)  读实际画布矩形，绘制前返回 null
+ui_button(id,文本,矩形,回调名[,选项])  松手执行 int fn(str id)
+ui_close([区域])  关闭本方块的 panel 或 hud，默认 panel
+ui_get(id[,字段])  读属性或单个字段，找不到返回 null。输入框的 text 读取实值
+ui_group(id,矩形[,选项])  创建可裁剪的控件组，子控件用 parent 指向它
+ui_hud(矩形[,锚点])  创建个人常驻显示，默认 top_left，跟随隐藏 HUD。仅展示
+ui_ids([区域])  按创建顺序列出控件 id，默认列出面板与 HUD
+ui_image(id,贴图路径,矩形[,选项])  使用已加载的 textures/ 资源，可截取贴图区域
+ui_input(id,初始文本,矩形[,选项])  单行输入，使用 limit 限制长度
+ui_item(id,物品标识符,矩形[,选项])  显示游戏物品图标
+ui_label(id,文本,矩形[,选项])  创建文字，可指定颜色、字号和对齐
+ui_menu(标题,选项列表,回调名)  一次创建最多 15 项的滚动菜单，回调收到从 0 起算的字符串编号
+ui_open(标题,内容宽,内容高)  打开交互面板。已有其他界面或空间不足返回 false
+ui_rect(id,RGB,矩形[,选项])  纯色背景或分隔线
+ui_remove(id)  移除控件及其子项
+ui_scroll(id,矩形,内容高度[,选项])  纵向滚动区。子项用 parent 指向它，预留右侧 10 单位给滑轨
+ui_set(id,属性表)  局部更新，如 ui_set("score",{text:"12"})
+ui_show(id,可见)  显示或隐藏，组内控件一起生效
+ui_text(id[,文本])  省略文本时读取，传入时修改文字
+ui_toggle(id,标题,矩形,初值,回调名[,选项])  开关，点击后读 value
+ui_use(区域)  新控件放入 panel 或 hud，不改变已有控件
+<b>【选项表与更新】</b>
+通用属性 rect、visible、layer（0 到 20）。parent 在创建时指定。例 ui_set("title",{text:"已完成",color:[0.2,1,0.7]})。位置和尺寸一起调整用 rect。
+label 可设 text、color、scale（0.5 到 3）、align（left、center、right）、alpha。颜色用三个 0 到 1 的数，透明度用 0 到 1。
+button 和 toggle 可设 text、color、enabled、callback。开关切换后回调，读 value 获取新开关状态。input 可设 text、limit（1 到 128），用 ui_text 读取当前内容。按钮和输入框仅用于 panel。
+bar 可设 value、total 和 color，超过目标时进度条显示满格。image 可设 texture、color、alpha、uv、uv_size。rect 可设 color、alpha。item 可设 item、aux 和 enchanted，仅显示图标。
+scroll 可设 content 和 percent（0 到 100）。ui_menu 用 menu 和字符串行号作为 id。长列表建议每页至多 15 项，翻页时复用控件。
+只操作自己的控件。无法导入任意界面 JSON、接管其他界面、读系统输入框或直接使用原生 Python 回调。交易或领取奖励要把选项通过 emit 发到服务端再核验，不能信任客户端数量和价格。
+<b>【完整脚本】</b>
+on start {
+    listen("ServerItemUseOnEvent", "open_list");
+}
+
+int open_list(table e) {
+    var it = get(e, "itemDict", {});
+    if (get(it, "newItemName", get(it, "itemName", "")) != "minecraft:stick") { return 0; }
+    if (!use_once(e)) { return 0; }
+    var p = get(e, "entityId", "");
+    if (index_of(near(16), p) &lt; 0) { return 0; }
+    client(p);
+    return 1;
+}
+
+// @client
+var items = ["minecraft:apple", "minecraft:iron_ingot", "minecraft:diamond"];
+var names = ["苹果", "铁锭", "钻石"];
+var current = 0;
+var target = 16;
+var chosen = 0;
+var watch = false;
+var last = -1;
+var green = [0.14, 0.46, 0.40];
+var gray = [0.23, 0.30, 0.37];
+
+on run {
+    if (!ui_open("随身采集单", 262, 142)) { return; }
+    chosen = current;
+    for (var i = 0; i &lt; 3; i++) {
+        ui_button(str(i), names[i], [i*89, 0, 84, 24], "select_item", {color:gray});
+    }
+    ui_rect("card", [0.15,0.21,0.27], [0,31,262,48], {layer:0});
+    ui_item("icon", items[chosen], [8,42,26,26]);
+    ui_label("count", "", [42,36,112,16]);
+    ui_bar("bar", 0, target, [42,59,109,5]);
+    ui_label("goal", "目标", [161,44,27,22]);
+    ui_input("qty", str(target), [191,43,62,24], {limit:3});
+    ui_label("note", "输入 1 到 999，按背包内的数量统计。", [0,84,262,22], {color:[0.74,0.82,0.88]});
+    ui_button("off", "取消跟踪", [0,114,102,28], "stop_watch", {color:gray,enabled:watch});
+    ui_button("pin", "显示在屏幕上", [110,114,152,28], "start_watch");
+    select_item(str(chosen));
+}
+
+int select_item(str id) {
+    ui_set(str(chosen), {color:gray});
+    chosen = num(id);
+    ui_set(id, {color:green});
+    ui_set("icon", {item:items[chosen]});
+    preview();
+    return 1;
+}
+
+int preview() {
+    var n = item_count(items[chosen]);
+    var qty = num(ui_text("qty"));
+    ui_text("count", names[chosen] + "  × " + n);
+    ui_set("bar", {value:n,total:max(1,qty)});
+    ui_text("note", qty &lt; 1 || qty &gt; 999 || qty != floor(qty) ? "请输入 1 到 999 之间的整数。" : "输入 1 到 999，按背包内的数量统计。");
+    return 1;
+}
+
+int start_watch(str id) {
+    var qty = num(ui_text("qty"));
+    if (qty &lt; 1 || qty &gt; 999 || qty != floor(qty)) { preview(); return 0; }
+    ui_close("hud");
+    if (!ui_hud([6,32,126,32])) { ui_text("note","显示空间不足，请调整界面缩放。"); return 0; }
+    current = chosen;
+    target = qty;
+    watch = true;
+    last = -1;
+    ui_rect("bg", [0.10,0.14,0.19], [0,0,126,32], {alpha:0.92,layer:0});
+    ui_item("pic", items[current], [5,6,20,20]);
+    ui_label("status", "", [30,3,94,16]);
+    ui_bar("meter", 0, target, [30,21,88,4]);
+    refresh();
+    ui_close();
+    return 1;
+}
+
+int stop_watch(str id) {
+    watch = false;
+    ui_close("hud");
+    ui_close();
+    return 1;
+}
+
+int refresh() {
+    var n = item_count(items[current]);
+    if (n == last) { return 0; }
+    last = n;
+    ui_text("status", names[current] + "  " + n + " / " + target);
+    ui_set("meter", {value:n});
+    return 1;
+}
+
+on tick(15) {
+    if (ui_alive()) { preview(); }
+    if (watch &amp;&amp; ui_alive("hud")) { refresh(); }
+}
+
+on pause { watch = false; }</pre><pre id="hits" hidden></pre>
+<footer>网易基岩版 · 方块脚本参考　<a href="#top">回到顶部 ↑</a></footer>
+</section></main>
+<script>
+const byId=id=>document.getElementById(id),spec=byId('spec'),hits=byId('hits'),msg=byId('status');
+const full=spec.textContent;
+byId('filter').oninput=function(){
+  const key=this.value.trim().toLowerCase();
+  spec.hidden=!!key;hits.hidden=!key;
+  if(!key){msg.textContent='';return}
+  const found=full.split('\n').filter(line=>line.toLowerCase().includes(key));
+  msg.textContent='匹配 '+found.length+' 行 · 复制全文会保留所有内容';
+  hits.textContent=found.length?found.join('\n'):'本页没有匹配项，请换个词或切换目录。';
+};
+for(const button of document.querySelectorAll('[data-copy]')){
+  button.onclick=async function(){
+    const target=byId(this.dataset.copy);
+    try{await navigator.clipboard.writeText(target.textContent);msg.textContent=this.textContent.replace('复制','已复制')}
+    catch(e){
+      const input=byId('filter');input.value='';input.oninput();
+      target.hidden=false;
+      const r=document.createRange();r.selectNodeContents(target);
+      const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      msg.textContent='内容已选中，请长按复制或按 Ctrl+C';
+    }
+  }
+}
+</script></body></html>
